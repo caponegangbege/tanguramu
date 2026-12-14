@@ -22,6 +22,10 @@
             font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif;
         }
 
+        #screen-title {
+            touch-action: pan-y;
+        }
+
         #game-svg {
             display: block;
             width: 100%;
@@ -61,7 +65,7 @@
             stroke-linejoin: round;
         }
 
-        /* 点線なしの結合シルエット（レベル2・レベル3・レベル5） */
+        /* 点線なしの結合シルエット（レベル2・レベル3・レベル5・レベル6） */
         .silhouette-merged {
             fill: #cbd5e1;
             stroke: #cbd5e1;
@@ -79,12 +83,11 @@
         }
     </style>
 </head>
-<body class="w-full h-full flex flex-col">
-
+<body class="w-full h-full overflow-hidden">
     <!-- タイトル画面 -->
-    <div id="screen-title" class="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-sky-50 to-slate-100 overflow-y-auto">
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl p-6 sm:p-8 border border-slate-200 my-auto">
-            <div class="text-center mb-5 sm:mb-6">
+    <div id="screen-title" class="w-full h-full flex items-center justify-center p-4 bg-gradient-to-br from-sky-100 via-white to-amber-100 overflow-y-auto">
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-7 max-w-md w-full my-auto">
+            <div class="text-center mb-4 sm:mb-5">
                 <div class="inline-flex items-center justify-center gap-2 mb-2">
                     <span class="w-5 h-5 bg-rose-400 rounded-sm inline-block rotate-12"></span>
                     <span class="w-5 h-5 bg-amber-400 rounded-full inline-block"></span>
@@ -94,30 +97,35 @@
                 <p class="text-slate-500 text-sm mt-1">レベルをえらんであそぼう！</p>
             </div>
 
-            <div class="flex flex-col gap-3">
-                <button id="btn-level-1" class="w-full py-3.5 px-5 bg-sky-500 hover:bg-sky-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+            <div class="flex flex-col gap-2.5">
+                <button id="btn-level-1" class="w-full py-3 px-5 bg-sky-500 hover:bg-sky-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
                     <span class="text-lg">レベル 1</span>
                     <span class="text-xs sm:text-sm bg-sky-700/40 px-3 py-1 rounded-full">せんあり・かいてんなし</span>
                 </button>
 
-                <button id="btn-level-2" class="w-full py-3.5 px-5 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+                <button id="btn-level-2" class="w-full py-3 px-5 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
                     <span class="text-lg">レベル 2</span>
                     <span class="text-xs sm:text-sm bg-emerald-700/40 px-3 py-1 rounded-full">せんなし・3しゅるい</span>
                 </button>
 
-                <button id="btn-level-3" class="w-full py-3.5 px-5 bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+                <button id="btn-level-3" class="w-full py-3 px-5 bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
                     <span class="text-lg">レベル 3</span>
                     <span class="text-xs sm:text-sm bg-rose-700/40 px-3 py-1 rounded-full">せんなし・4しゅるい</span>
                 </button>
 
-                <button id="btn-level-4" class="w-full py-3.5 px-5 bg-purple-500 hover:bg-purple-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+                <button id="btn-level-4" class="w-full py-3 px-5 bg-purple-500 hover:bg-purple-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
                     <span class="text-lg">レベル 4</span>
                     <span class="text-xs sm:text-sm bg-purple-700/40 px-3 py-1 rounded-full">せんあり・90どかいてん</span>
                 </button>
 
-                <button id="btn-level-5" class="w-full py-3.5 px-5 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+                <button id="btn-level-5" class="w-full py-3 px-5 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
                     <span class="text-lg">レベル 5</span>
                     <span class="text-xs sm:text-sm bg-amber-700/40 px-3 py-1 rounded-full">せんなし・90どかいてん</span>
+                </button>
+
+                <button id="btn-level-6" class="w-full py-3 px-5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.98] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-between">
+                    <span class="text-lg">レベル 6</span>
+                    <span class="text-xs sm:text-sm bg-indigo-900/40 px-3 py-1 rounded-full">せんなし・45どかいてん</span>
                 </button>
             </div>
         </div>
@@ -161,90 +169,133 @@
 
     <script>
         // ============================================================
-        // 1. 図形の基本定義（単位幅 80px で統一）
+        // 1. 基本図形定義 & 幾何計算ヘルパー
         // ============================================================
-        const H = 69.3; // 正三角形の高さ (80 * √3 / 2 ≒ 69.28)
-        const SHAPES = {
+        const H = Number((80 * Math.sqrt(3) / 2).toFixed(2)); // 正三角形の高さ ≒ 69.28
+
+        // レベル6（45度本格タングラム）用の基準寸法（1 : √2 の厳密な幾何比）
+        const A = 64;
+        const D = A * Math.SQRT2; // ≒ 90.5097
+        const U = D / 2;          // Dグリッド基準単位 ≒ 45.2548
+
+        // SVGパス座標フォーマット（高精度で辺同士の隙間を防止）
+        const f = (n) => Number(n.toFixed(3));
+
+        const SHAPE_DEFS = {
+            // --- レベル1〜5用の基本4図形 ---
             S: {
-                path: 'M 0 0 L 80 0 L 80 80 L 0 80 Z',
+                path: 'M 0,0 L 80,0 L 80,80 L 0,80 Z',
+                pts: [[0, 0], [80, 0], [80, 80], [0, 80]],
                 cx: 40,
                 cy: 40,
                 sym: 90,
                 defaultColor: '#f87171'
             },
             R: {
-                path: 'M 0 0 L 160 0 L 160 80 L 0 80 Z',
+                path: 'M 0,0 L 160,0 L 160,80 L 0,80 Z',
+                pts: [[0, 0], [160, 0], [160, 80], [0, 80]],
                 cx: 80,
                 cy: 40,
                 sym: 180,
                 defaultColor: '#60a5fa'
             },
             T: {
-                path: 'M 40 0 L 80 69.3 L 0 69.3 Z',
+                path: `M 40,0 L 80,${H} L 0,${H} Z`,
+                pts: [[40, 0], [80, H], [0, H]],
                 cx: 40,
-                cy: 34.65,
+                cy: H / 2,
                 sym: 360,
                 defaultColor: '#fbbf24'
             },
             I: {
-                path: 'M 80 0 L 160 80 L 0 80 Z',
+                path: 'M 80,0 L 160,80 L 0,80 Z',
+                pts: [[80, 0], [160, 80], [0, 80]],
                 cx: 80,
                 cy: 40,
                 sym: 360,
                 defaultColor: '#34d399'
+            },
+
+            // --- レベル6（45度本格タングラム）用の図形セット ---
+            SQ: {
+                path: `M 0,0 L ${f(A)},0 L ${f(A)},${f(A)} L 0,${f(A)} Z`,
+                pts: [[0, 0], [A, 0], [A, A], [0, A]],
+                cx: A / 2,
+                cy: A / 2,
+                sym: 90,
+                defaultColor: '#fbbf24'
+            },
+            TS: {
+                path: `M ${f(D / 2)},0 L ${f(D)},${f(D / 2)} L 0,${f(D / 2)} Z`,
+                pts: [[D / 2, 0], [D, D / 2], [0, D / 2]],
+                cx: D / 2,
+                cy: D / 3,
+                sym: 360,
+                defaultColor: '#f87171'
+            },
+            TM: {
+                path: `M ${f(A)},0 L ${f(2 * A)},${f(A)} L 0,${f(A)} Z`,
+                pts: [[A, 0], [2 * A, A], [0, A]],
+                cx: A,
+                cy: (2 * A) / 3,
+                sym: 360,
+                defaultColor: '#34d399'
+            },
+            TL: {
+                path: `M ${f(D)},0 L ${f(2 * D)},${f(D)} L 0,${f(D)} Z`,
+                pts: [[D, 0], [2 * D, D], [0, D]],
+                cx: D,
+                cy: (2 * D) / 3,
+                sym: 360,
+                defaultColor: '#60a5fa'
+            },
+            PG: {
+                path: `M ${f(D / 2)},0 L ${f(1.5 * D)},0 L ${f(D)},${f(D / 2)} L 0,${f(D / 2)} Z`,
+                pts: [[D / 2, 0], [1.5 * D, 0], [D, D / 2], [0, D / 2]],
+                cx: 0.75 * D,
+                cy: 0.25 * D,
+                sym: 180,
+                defaultColor: '#a78bfa'
+            },
+            PGL: {
+                path: `M 0,0 L ${f(D)},0 L ${f(1.5 * D)},${f(D / 2)} L ${f(D / 2)},${f(D / 2)} Z`,
+                pts: [[0, 0], [D, 0], [1.5 * D, D / 2], [D / 2, D / 2]],
+                cx: 0.75 * D,
+                cy: 0.25 * D,
+                sym: 180,
+                defaultColor: '#c084fc'
             }
         };
 
-        // ピース用のカラフルな配色パレット
-        const PALETTE = [
-            '#f87171', // 赤
-            '#60a5fa', // 青
-            '#fbbf24', // 黄
-            '#34d399', // 緑
-            '#a78bfa', // 紫
-            '#fb923c', // オレンジ
-            '#f472b6', // ピンク
-            '#2dd4bf', // ティール
-            '#818cf8', // インディゴ
-            '#a3e635'  // ライム
-        ];
+        const SHAPE_BY_PATH = {};
+        Object.values(SHAPE_DEFS).forEach((def) => {
+            SHAPE_BY_PATH[def.path] = def;
+        });
 
-        // パス文字列から中心座標と回転対称性を取得
+        // 図形の回転中心と対称角度を取得
         function getShapeCenterAndSym(path) {
-            for (const key of Object.keys(SHAPES)) {
-                if (SHAPES[key].path === path) {
-                    return { cx: SHAPES[key].cx, cy: SHAPES[key].cy, sym: SHAPES[key].sym };
-                }
-            }
-            return { cx: 40, cy: 40, sym: 360 };
+            const def = SHAPE_BY_PATH[path];
+            if (!def) return { cx: 40, cy: 40, sym: 360 };
+            return { cx: def.cx, cy: def.cy, sym: def.sym };
         }
 
-        // パス文字列から頂点座標リストを抽出
-        function extractPathPoints(path) {
-            const nums = path.match(/-?\d+(\.\d+)?/g);
-            if (!nums) return [{ x: 0, y: 0 }];
-            const pts = [];
-            for (let i = 0; i + 1 < nums.length; i += 2) {
-                pts.push({ x: parseFloat(nums[i]), y: parseFloat(nums[i + 1]) });
-            }
-            return pts;
-        }
-
-        // 回転後の図形の外接矩形（minX, maxX, minY, maxY）を計算
-        function getRotatedBounds(path, rotDeg) {
-            const { cx, cy } = getShapeCenterAndSym(path);
-            const rad = (rotDeg * Math.PI) / 180;
+        // 指定角度で回転させた際の外接矩形を取得
+        function getRotatedBounds(path, rot) {
+            const def = SHAPE_BY_PATH[path];
+            if (!def) return { minX: 0, maxX: 80, minY: 0, maxY: 80 };
+            const rad = (rot * Math.PI) / 180;
             const cos = Math.cos(rad);
             const sin = Math.sin(rad);
-            const pts = extractPathPoints(path);
+            let minX = Infinity;
+            let maxX = -Infinity;
+            let minY = Infinity;
+            let maxY = -Infinity;
 
-            let minX = Infinity, maxX = -Infinity;
-            let minY = Infinity, maxY = -Infinity;
-            for (const p of pts) {
-                const dx = p.x - cx;
-                const dy = p.y - cy;
-                const rx = cx + dx * cos - dy * sin;
-                const ry = cy + dx * sin + dy * cos;
+            for (const [px, py] of def.pts) {
+                const dx = px - def.cx;
+                const dy = py - def.cy;
+                const rx = def.cx + dx * cos - dy * sin;
+                const ry = def.cy + dx * sin + dy * cos;
                 if (rx < minX) minX = rx;
                 if (rx > maxX) maxX = rx;
                 if (ry < minY) minY = ry;
@@ -253,809 +304,976 @@
             return { minX, maxX, minY, maxY };
         }
 
-        // 回転後の外接矩形の左上 (left, top) から正確な targetX, targetY を算出してピース定義を生成
-        function P(type, left, top, rot = 0, color = null) {
-            const shape = SHAPES[type];
-            const bounds = getRotatedBounds(shape.path, rot);
+        // ピース生成ヘルパー（回転後の外接矩形左上を (bx, by) に合わせて配置）
+        function P(type, bx, by, rot = 0, color = null) {
+            const def = SHAPE_DEFS[type];
+            const normalizedRot = ((rot % 360) + 360) % 360;
+            const b = getRotatedBounds(def.path, normalizedRot);
             return {
-                path: shape.path,
-                targetX: Number((left - bounds.minX).toFixed(2)),
-                targetY: Number((top - bounds.minY).toFixed(2)),
-                targetRotation: ((rot % 360) + 360) % 360,
-                color: color || shape.defaultColor
+                path: def.path,
+                targetX: bx - b.minX,
+                targetY: by - b.minY,
+                targetRotation: normalizedRot,
+                color: color || def.defaultColor
             };
         }
 
-        // ステージ定義を簡潔に生成（色が未指定のピースには見分けやすい色を自動割当）
-        function makeStage(name, showLines, pieceList) {
-            const pieces = pieceList.map((p, idx) => ({
-                ...p,
-                color: p.color || PALETTE[idx % PALETTE.length]
-            }));
+        // 頂点基準ピース生成ヘルパー（45度回転時に指定頂点 vtxIdx を厳密に (vx, vy) へ一致させる）
+        function PV(type, vtxIdx, vx, vy, rot = 0, color = null) {
+            const def = SHAPE_DEFS[type];
+            const normalizedRot = ((rot % 360) + 360) % 360;
+            const rad = (normalizedRot * Math.PI) / 180;
+            const cos = Math.cos(rad);
+            const sin = Math.sin(rad);
+            const [px, py] = def.pts[vtxIdx];
+            const rx = def.cx + (px - def.cx) * cos - (py - def.cy) * sin;
+            const ry = def.cy + (px - def.cx) * sin + (py - def.cy) * cos;
+            return {
+                path: def.path,
+                targetX: vx - rx,
+                targetY: vy - ry,
+                targetRotation: normalizedRot,
+                color: color || def.defaultColor
+            };
+        }
+
+        // ステージ生成ヘルパー
+        function makeStage(name, showLines, pieces) {
             return { name, showLines, pieces };
         }
 
         // ============================================================
-        // 2. 全レベル問題データ（レベル1〜5：計87問・重なりゼロ設計）
+        // 2. 全レベル問題データ（レベル1〜6：計112問・重なりゼロ設計）
         // ============================================================
         const gameData = {
             // --------------------------------------------------------
-            // レベル1：点線あり・回転なし（全10問：3〜8ピース）
+            // レベル1：点線あり・回転なし（全10問）
             // --------------------------------------------------------
             1: [
                 makeStage('おうち', true, [
-                    P('I', 320, 100, 0, '#f87171'),
-                    P('S', 320, 180, 0, '#fbbf24'),
-                    P('S', 400, 180, 0, '#60a5fa')
+                    P('S', 360, 220, 0, '#f87171'),
+                    P('T', 360, 220 - H, 0, '#fbbf24')
                 ]),
                 makeStage('ヨット', true, [
-                    P('T', 320, 160 - H, 0, '#f87171'),
-                    P('S', 320, 160, 0, '#fbbf24'),
-                    P('T', 400, 240 - H, 0, '#34d399'),
-                    P('R', 320, 240, 0, '#60a5fa')
+                    P('R', 320, 260, 0, '#60a5fa'),
+                    P('S', 360, 180, 0, '#f87171'),
+                    P('T', 360, 180 - H, 0, '#fbbf24')
                 ]),
                 makeStage('ロケット', true, [
-                    P('T', 360, 100 - H, 0, '#f87171'),
-                    P('S', 360, 100, 0, '#60a5fa'),
-                    P('S', 360, 180, 0, '#fbbf24'),
-                    P('R', 320, 260, 0, '#34d399')
+                    P('S', 360, 180, 0, '#f87171'),
+                    P('T', 360, 180 - H, 0, '#fbbf24'),
+                    P('T', 280, 260 - H, 0, '#fb923c'),
+                    P('T', 440, 260 - H, 0, '#fb923c')
                 ]),
                 makeStage('ロボット', true, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('R', 320, 170, 0, '#60a5fa'),
-                    P('S', 280, 250, 0, '#34d399'),
-                    P('S', 440, 250, 0, '#a78bfa')
+                    P('S', 360, 100, 0, '#fbbf24'),
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('S', 320, 260, 0, '#f87171'),
+                    P('S', 400, 260, 0, '#34d399')
                 ]),
-                makeStage('くるま', true, [
-                    P('I', 320, 110, 0, '#f87171'),
-                    P('R', 240, 190, 0, '#60a5fa'),
-                    P('R', 400, 190, 0, '#fbbf24'),
-                    P('S', 280, 270, 0, '#34d399'),
-                    P('S', 440, 270, 0, '#a78bfa')
+                makeStage('おおきなおうち', true, [
+                    P('I', 320, 140, 0, '#34d399'),
+                    P('R', 320, 220, 0, '#60a5fa'),
+                    P('S', 480, 220, 0, '#f87171'),
+                    P('T', 480, 220 - H, 0, '#fbbf24')
                 ]),
-                makeStage('おしろ', true, [
-                    P('T', 240, 160 - H, 0, '#f87171'),
-                    P('I', 320, 80, 0, '#fb923c'),
-                    P('T', 480, 160 - H, 0, '#f87171'),
-                    P('S', 240, 160, 0, '#60a5fa'),
-                    P('R', 320, 160, 0, '#fbbf24'),
-                    P('S', 480, 160, 0, '#34d399')
+                makeStage('トラック', true, [
+                    P('R', 280, 200, 0, '#60a5fa'),
+                    P('S', 440, 200, 0, '#f87171'),
+                    P('I', 280, 120, 0, '#34d399'),
+                    P('T', 440, 200 - H, 0, '#fbbf24')
                 ]),
-                makeStage('きかんしゃ', true, [
-                    P('T', 240, 190 - H, 0, '#f87171'),
-                    P('T', 400, 110 - H, 0, '#fb923c'),
-                    P('S', 400, 110, 0, '#a78bfa'),
-                    P('S', 240, 190, 0, '#fbbf24'),
-                    P('R', 320, 190, 0, '#60a5fa'),
-                    P('R', 280, 270, 0, '#34d399')
+                makeStage('クリスマスツリー', true, [
+                    P('S', 360, 280, 0, '#fb923c'),
+                    P('R', 320, 200, 0, '#34d399'),
+                    P('I', 320, 120, 0, '#10b981'),
+                    P('T', 240, 280 - H, 0, '#fbbf24'),
+                    P('T', 480, 280 - H, 0, '#fbbf24')
                 ]),
                 makeStage('おおきなおしろ', true, [
-                    P('T', 240, 150 - H, 0, '#f87171'),
-                    P('I', 320, 70, 0, '#fb923c'),
-                    P('T', 480, 150 - H, 0, '#f472b6'),
-                    P('S', 240, 150, 0, '#60a5fa'),
-                    P('R', 320, 150, 0, '#fbbf24'),
-                    P('S', 480, 150, 0, '#34d399'),
-                    P('R', 320, 230, 0, '#a78bfa')
+                    P('S', 240, 180, 0, '#f87171'),
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('S', 480, 180, 0, '#fb923c'),
+                    P('T', 240, 180 - H, 0, '#fbbf24'),
+                    P('I', 320, 100, 0, '#34d399'),
+                    P('T', 480, 180 - H, 0, '#a78bfa')
                 ]),
                 makeStage('ながいはし', true, [
-                    P('I', 240, 90, 0, '#f87171'),
-                    P('I', 400, 90, 0, '#fb923c'),
-                    P('R', 160, 170, 0, '#60a5fa'),
-                    P('R', 320, 170, 0, '#fbbf24'),
-                    P('R', 480, 170, 0, '#34d399'),
-                    P('S', 200, 250, 0, '#a78bfa'),
-                    P('S', 520, 250, 0, '#f472b6')
+                    P('R', 240, 200, 0, '#60a5fa'),
+                    P('R', 400, 200, 0, '#38bdf8'),
+                    P('S', 240, 280, 0, '#f87171'),
+                    P('S', 480, 280, 0, '#fb923c'),
+                    P('T', 280, 200 - H, 0, '#fbbf24'),
+                    P('T', 440, 200 - H, 0, '#34d399')
                 ]),
-                makeStage('わんちゃん', true, [
-                    P('T', 200, 130 - H, 0, '#f87171'),
-                    P('S', 200, 130, 0, '#fbbf24'),
-                    P('T', 280, 210 - H, 0, '#fb923c'),
-                    P('T', 440, 210 - H, 0, '#f472b6'),
-                    P('R', 280, 210, 0, '#60a5fa'),
-                    P('S', 440, 210, 0, '#34d399'),
-                    P('S', 240, 290, 0, '#a78bfa'),
-                    P('S', 440, 290, 0, '#2dd4bf')
+                makeStage('いぬ', true, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('S', 240, 160, 0, '#f87171'),
+                    P('T', 240, 160 - H, 0, '#fbbf24'),
+                    P('S', 320, 280, 0, '#34d399'),
+                    P('S', 400, 280, 0, '#fb923c'),
+                    P('T', 480, 280 - H, 0, '#a78bfa')
                 ])
             ],
 
             // --------------------------------------------------------
-            // レベル2：点線なし・二等辺三角形なし・回転なし（全30問：3〜10ピース）
-            // 使用図形：S, R, T のみ（I は一切不使用）
+            // レベル2：点線なし・3種類（S, R, T）・回転なし（全30問）
             // --------------------------------------------------------
             2: [
-                // Q1-Q5 (3〜4ピース)
-                makeStage('ちいさなおうち', false, [
-                    P('T', 360, 150 - H, 0, '#f87171'),
-                    P('S', 360, 150, 0, '#fbbf24'),
-                    P('R', 320, 230, 0, '#60a5fa')
+                makeStage('おうち', false, [
+                    P('S', 360, 220, 0, '#f87171'),
+                    P('T', 360, 220 - H, 0, '#fbbf24')
                 ]),
-                makeStage('きのこ', false, [
-                    P('T', 320, 150 - H, 0, '#f87171'),
-                    P('T', 400, 150 - H, 0, '#fb923c'),
-                    P('R', 320, 150, 0, '#fbbf24'),
-                    P('S', 360, 230, 0, '#60a5fa')
+                makeStage('ながいおうち', false, [
+                    P('R', 320, 220, 0, '#60a5fa'),
+                    P('T', 320, 220 - H, 0, '#fbbf24'),
+                    P('T', 400, 220 - H, 0, '#fb923c')
                 ]),
-                makeStage('タワー', false, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('S', 360, 170, 0, '#34d399'),
-                    P('R', 320, 250, 0, '#60a5fa')
+                makeStage('たかいとう', false, [
+                    P('S', 360, 240, 0, '#f87171'),
+                    P('S', 360, 160, 0, '#34d399'),
+                    P('T', 360, 160 - H, 0, '#fbbf24')
                 ]),
-                makeStage('ミニカー', false, [
-                    P('T', 360, 160 - H, 0, '#f87171'),
+                makeStage('くるま', false, [
+                    P('R', 320, 240, 0, '#60a5fa'),
+                    P('S', 320, 160, 0, '#f87171'),
+                    P('T', 400, 240 - H, 0, '#fbbf24')
+                ]),
+                makeStage('かいだん', false, [
+                    P('R', 320, 260, 0, '#60a5fa'),
+                    P('S', 400, 180, 0, '#f87171'),
+                    P('T', 400, 180 - H, 0, '#fbbf24')
+                ]),
+                makeStage('おおきなもん', false, [
+                    P('S', 280, 240, 0, '#f87171'),
+                    P('S', 440, 240, 0, '#fb923c'),
                     P('R', 320, 160, 0, '#60a5fa'),
-                    P('S', 280, 240, 0, '#fbbf24'),
-                    P('S', 440, 240, 0, '#34d399')
-                ]),
-                makeStage('やま', false, [
-                    P('T', 360, 150 - H, 0, '#34d399'),
-                    P('T', 280, 230 - H, 0, '#2dd4bf'),
-                    P('S', 360, 150, 0, '#fbbf24'),
-                    P('T', 440, 230 - H, 0, '#a3e635')
-                ]),
-
-                // Q6-Q10 (5ピース)
-                makeStage('おしろ', false, [
-                    P('T', 280, 160 - H, 0, '#f87171'),
-                    P('T', 440, 160 - H, 0, '#fb923c'),
-                    P('S', 280, 160, 0, '#60a5fa'),
-                    P('S', 440, 160, 0, '#a78bfa'),
-                    P('R', 320, 240, 0, '#fbbf24')
+                    P('T', 360, 160 - H, 0, '#fbbf24')
                 ]),
                 makeStage('ふね', false, [
-                    P('T', 360, 140 - H, 0, '#f87171'),
-                    P('S', 360, 140, 0, '#fbbf24'),
-                    P('R', 240, 220, 0, '#60a5fa'),
-                    P('R', 400, 220, 0, '#34d399'),
-                    P('T', 280, 220 - H, 0, '#fb923c')
+                    P('R', 320, 260, 0, '#60a5fa'),
+                    P('S', 360, 180, 0, '#f87171'),
+                    P('T', 240, 340 - H, 0, '#fbbf24'),
+                    P('T', 480, 340 - H, 0, '#fb923c')
+                ]),
+                makeStage('やまごや', false, [
+                    P('S', 320, 220, 0, '#f87171'),
+                    P('S', 400, 220, 0, '#34d399'),
+                    P('T', 320, 220 - H, 0, '#fbbf24'),
+                    P('T', 400, 220 - H, 0, '#fb923c')
                 ]),
                 makeStage('ロボット', false, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('R', 320, 170, 0, '#60a5fa'),
-                    P('S', 280, 250, 0, '#34d399'),
-                    P('S', 440, 250, 0, '#a78bfa')
-                ]),
-                makeStage('かめ', false, [
-                    P('T', 320, 160 - H, 0, '#34d399'),
-                    P('T', 400, 160 - H, 0, '#2dd4bf'),
-                    P('R', 320, 160, 0, '#60a5fa'),
-                    P('S', 240, 200, 0, '#fbbf24'),
-                    P('S', 480, 200, 0, '#f87171')
-                ]),
-                makeStage('ひこうき', false, [
-                    P('T', 360, 110 - H, 0, '#f87171'),
-                    P('S', 360, 110, 0, '#fbbf24'),
-                    P('R', 240, 190, 0, '#60a5fa'),
-                    P('R', 400, 190, 0, '#34d399'),
-                    P('S', 360, 270, 0, '#a78bfa')
-                ]),
-
-                // Q11-Q15 (6ピース)
-                makeStage('でんしゃ', false, [
-                    P('T', 240, 180 - H, 0, '#f87171'),
-                    P('S', 240, 180, 0, '#fbbf24'),
-                    P('R', 320, 180, 0, '#60a5fa'),
-                    P('R', 480, 180, 0, '#34d399'),
-                    P('S', 280, 260, 0, '#a78bfa'),
-                    P('S', 480, 260, 0, '#fb923c')
-                ]),
-                makeStage('とうだい', false, [
-                    P('T', 360, 80 - H, 0, '#f87171'),
-                    P('S', 360, 80, 0, '#fbbf24'),
-                    P('S', 360, 160, 0, '#60a5fa'),
-                    P('R', 320, 240, 0, '#34d399'),
-                    P('T', 240, 320 - H, 0, '#a78bfa'),
-                    P('T', 480, 320 - H, 0, '#fb923c')
-                ]),
-                makeStage('おおきなおうち', false, [
-                    P('T', 280, 150 - H, 0, '#f87171'),
-                    P('T', 360, 150 - H, 0, '#fb923c'),
-                    P('T', 440, 150 - H, 0, '#f472b6'),
-                    P('S', 280, 150, 0, '#fbbf24'),
-                    P('R', 360, 150, 0, '#60a5fa'),
-                    P('R', 320, 230, 0, '#34d399')
-                ]),
-                makeStage('とり', false, [
-                    P('T', 240, 140 - H, 0, '#f87171'),
-                    P('S', 240, 140, 0, '#fbbf24'),
-                    P('R', 320, 180, 0, '#60a5fa'),
-                    P('T', 400, 180 - H, 0, '#34d399'),
-                    P('S', 480, 140, 0, '#a78bfa'),
-                    P('S', 360, 260, 0, '#fb923c')
-                ]),
-                makeStage('キャンピングカー', false, [
-                    P('T', 240, 170 - H, 0, '#f87171'),
-                    P('R', 320, 100, 0, '#fbbf24'),
-                    P('R', 240, 180, 0, '#60a5fa'),
-                    P('R', 400, 180, 0, '#34d399'),
-                    P('S', 280, 260, 0, '#a78bfa'),
-                    P('S', 440, 260, 0, '#fb923c')
-                ]),
-
-                // Q16-Q20 (7ピース)
-                makeStage('しょうぼうしゃ', false, [
-                    P('T', 200, 180 - H, 0, '#f87171'),
-                    P('S', 200, 180, 0, '#fb923c'),
-                    P('R', 280, 180, 0, '#ef4444'),
-                    P('R', 440, 180, 0, '#f87171'),
                     P('S', 360, 100, 0, '#fbbf24'),
-                    P('S', 240, 260, 0, '#60a5fa'),
-                    P('S', 480, 260, 0, '#34d399')
-                ]),
-                makeStage('きょうりゅう', false, [
-                    P('T', 200, 110 - H, 0, '#34d399'),
-                    P('S', 200, 110, 0, '#2dd4bf'),
-                    P('S', 240, 190, 0, '#60a5fa'),
-                    P('R', 320, 190, 0, '#fbbf24'),
-                    P('T', 480, 270 - H, 0, '#a3e635'),
-                    P('S', 280, 270, 0, '#a78bfa'),
-                    P('S', 400, 270, 0, '#fb923c')
-                ]),
-                makeStage('うちゅうせん', false, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('R', 240, 170, 0, '#60a5fa'),
-                    P('R', 400, 170, 0, '#34d399'),
-                    P('T', 200, 250 - H, 0, '#a78bfa'),
-                    P('T', 520, 250 - H, 0, '#fb923c'),
-                    P('R', 320, 250, 0, '#f472b6')
-                ]),
-                makeStage('おおきなふね', false, [
-                    P('T', 280, 130 - H, 0, '#f87171'),
-                    P('T', 440, 130 - H, 0, '#fb923c'),
-                    P('S', 280, 130, 0, '#fbbf24'),
-                    P('S', 440, 130, 0, '#a78bfa'),
-                    P('R', 200, 210, 0, '#60a5fa'),
-                    P('R', 360, 210, 0, '#34d399'),
-                    P('S', 520, 210, 0, '#2dd4bf')
-                ]),
-                makeStage('ロボット2ごう', false, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('R', 320, 170, 0, '#60a5fa'),
-                    P('S', 240, 170, 0, '#fb923c'),
-                    P('S', 480, 170, 0, '#f472b6'),
-                    P('S', 280, 250, 0, '#34d399'),
-                    P('S', 440, 250, 0, '#a78bfa')
-                ]),
-
-                // Q21-Q24 (8ピース)
-                makeStage('おおきなはし', false, [
-                    P('T', 200, 170 - H, 0, '#f87171'),
-                    P('T', 360, 170 - H, 0, '#fb923c'),
-                    P('T', 520, 170 - H, 0, '#f472b6'),
-                    P('R', 160, 170, 0, '#60a5fa'),
-                    P('R', 320, 170, 0, '#fbbf24'),
-                    P('R', 480, 170, 0, '#34d399'),
-                    P('S', 200, 250, 0, '#a78bfa'),
-                    P('S', 520, 250, 0, '#2dd4bf')
-                ]),
-                makeStage('おおきなおしろ', false, [
-                    P('T', 200, 150 - H, 0, '#f87171'),
-                    P('T', 360, 90 - H, 0, '#fb923c'),
-                    P('T', 520, 150 - H, 0, '#f472b6'),
-                    P('S', 360, 90, 0, '#fbbf24'),
-                    P('S', 200, 150, 0, '#60a5fa'),
-                    P('S', 520, 150, 0, '#34d399'),
-                    P('R', 240, 230, 0, '#a78bfa'),
-                    P('R', 400, 230, 0, '#2dd4bf')
-                ]),
-                makeStage('かもつせん', false, [
-                    P('T', 200, 160 - H, 0, '#f87171'),
-                    P('S', 200, 160, 0, '#fbbf24'),
-                    P('R', 320, 160, 0, '#fb923c'),
-                    P('S', 480, 160, 0, '#a78bfa'),
-                    P('T', 480, 160 - H, 0, '#f472b6'),
-                    P('R', 160, 240, 0, '#60a5fa'),
-                    P('R', 320, 240, 0, '#34d399'),
-                    P('R', 480, 240, 0, '#2dd4bf')
-                ]),
-                makeStage('かいじゅう', false, [
-                    P('T', 160, 120 - H, 0, '#f87171'),
-                    P('S', 160, 120, 0, '#fbbf24'),
-                    P('T', 320, 180 - H, 0, '#fb923c'),
-                    P('T', 400, 180 - H, 0, '#f472b6'),
-                    P('R', 240, 180, 0, '#34d399'),
-                    P('R', 400, 180, 0, '#60a5fa'),
-                    P('S', 240, 260, 0, '#a78bfa'),
-                    P('S', 440, 260, 0, '#2dd4bf')
-                ]),
-
-                // Q25-Q27 (9ピース)
-                makeStage('ちょうとっきゅう', false, [
-                    P('T', 120, 240 - H, 0, '#f87171'),
-                    P('R', 200, 160, 0, '#60a5fa'),
-                    P('R', 360, 160, 0, '#fbbf24'),
-                    P('R', 520, 160, 0, '#34d399'),
-                    P('T', 360, 160 - H, 0, '#fb923c'),
-                    P('T', 520, 160 - H, 0, '#f472b6'),
-                    P('S', 200, 240, 0, '#a78bfa'),
-                    P('S', 360, 240, 0, '#2dd4bf'),
-                    P('S', 520, 240, 0, '#818cf8')
-                ]),
-                makeStage('スーパーロボット', false, [
-                    P('T', 360, 80 - H, 0, '#f87171'),
-                    P('S', 360, 80, 0, '#fbbf24'),
-                    P('T', 200, 160 - H, 0, '#fb923c'),
-                    P('T', 520, 160 - H, 0, '#f472b6'),
-                    P('S', 200, 160, 0, '#a78bfa'),
-                    P('R', 280, 160, 0, '#60a5fa'),
-                    P('S', 440, 160, 0, '#2dd4bf'),
-                    P('S', 280, 240, 0, '#34d399'),
-                    P('S', 440, 240, 0, '#818cf8')
-                ]),
-                makeStage('おおきなまち', false, [
-                    P('T', 160, 160 - H, 0, '#f87171'),
-                    P('T', 360, 100 - H, 0, '#fb923c'),
-                    P('T', 560, 160 - H, 0, '#f472b6'),
-                    P('S', 160, 160, 0, '#60a5fa'),
-                    P('S', 360, 100, 0, '#fbbf24'),
-                    P('R', 320, 180, 0, '#34d399'),
-                    P('S', 560, 160, 0, '#a78bfa'),
-                    P('R', 160, 240, 0, '#2dd4bf'),
-                    P('R', 480, 240, 0, '#818cf8')
-                ]),
-
-                // Q28-Q30 (10ピース：総決算の3問)
-                makeStage('きょだいうちゅうせん', false, [
-                    P('T', 200, 170 - H, 0, '#f87171'),
-                    P('T', 360, 170 - H, 0, '#fb923c'),
-                    P('T', 520, 170 - H, 0, '#f472b6'),
-                    P('S', 200, 170, 0, '#fbbf24'),
-                    P('S', 360, 170, 0, '#a78bfa'),
-                    P('S', 520, 170, 0, '#2dd4bf'),
-                    P('R', 80, 250, 0, '#60a5fa'),
-                    P('R', 240, 250, 0, '#34d399'),
-                    P('R', 400, 250, 0, '#818cf8'),
-                    P('R', 560, 250, 0, '#a3e635')
-                ]),
-                makeStage('きょだいなかに', false, [
-                    P('T', 160, 130 - H, 0, '#f87171'),
-                    P('T', 320, 170 - H, 0, '#fb923c'),
-                    P('T', 400, 170 - H, 0, '#fb923c'),
-                    P('T', 560, 130 - H, 0, '#f87171'),
-                    P('S', 160, 130, 0, '#fbbf24'),
-                    P('S', 560, 130, 0, '#fbbf24'),
-                    P('R', 160, 210, 0, '#ef4444'),
-                    P('R', 320, 170, 0, '#f472b6'),
-                    P('R', 320, 250, 0, '#60a5fa'),
-                    P('R', 480, 210, 0, '#ef4444')
-                ]),
-                makeStage('ながいかもつれっしゃ', false, [
-                    P('T', 120, 180 - H, 0, '#f87171'),
-                    P('T', 200, 100 - H, 0, '#fb923c'),
-                    P('S', 200, 100, 0, '#fbbf24'),
-                    P('S', 120, 180, 0, '#60a5fa'),
-                    P('S', 200, 180, 0, '#a78bfa'),
-                    P('R', 440, 100, 0, '#f472b6'),
-                    P('R', 360, 180, 0, '#34d399'),
-                    P('R', 120, 260, 0, '#2dd4bf'),
-                    P('R', 280, 260, 0, '#818cf8'),
-                    P('R', 440, 260, 0, '#a3e635')
-                ])
-            ],
-
-            // --------------------------------------------------------
-            // レベル3：点線なし・全図形あり・回転なし（全25問：4〜9ピース）
-            // --------------------------------------------------------
-            3: [
-                makeStage('おうち', false, [
-                    P('I', 320, 100, 0),
-                    P('R', 320, 180, 0),
-                    P('S', 360, 260, 0),
-                    P('T', 240, 260 - H, 0)
-                ]),
-                makeStage('テント', false, [
-                    P('I', 320, 100, 0),
-                    P('S', 320, 180, 0),
-                    P('S', 400, 180, 0),
-                    P('T', 240, 260 - H, 0),
-                    P('T', 480, 260 - H, 0)
-                ]),
-                makeStage('スポーツカー', false, [
-                    P('I', 320, 110, 0),
-                    P('R', 240, 190, 0),
-                    P('R', 400, 190, 0),
-                    P('S', 280, 270, 0),
-                    P('S', 440, 270, 0)
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('S', 280, 260, 0, '#f87171'),
+                    P('S', 440, 260, 0, '#34d399')
                 ]),
                 makeStage('ロケット', false, [
-                    P('T', 360, 100 - H, 0),
-                    P('S', 360, 100, 0),
-                    P('I', 320, 180, 0),
-                    P('R', 320, 260, 0),
-                    P('T', 240, 340 - H, 0)
+                    P('S', 360, 160, 0, '#f87171'),
+                    P('T', 360, 160 - H, 0, '#fbbf24'),
+                    P('T', 280, 240 - H, 0, '#fb923c'),
+                    P('T', 440, 240 - H, 0, '#a78bfa')
                 ]),
-                makeStage('おおきな木', false, [
-                    P('T', 360, 90 - H, 0),
-                    P('I', 320, 90, 0),
-                    P('I', 320, 170, 0),
-                    P('S', 360, 250, 0),
-                    P('R', 320, 330, 0)
-                ]),
-                makeStage('ヨット', false, [
-                    P('I', 320, 100, 0),
-                    P('R', 240, 180, 0),
-                    P('R', 400, 180, 0),
-                    P('T', 240, 180 - H, 0),
-                    P('S', 360, 260, 0)
-                ]),
-                makeStage('おしろ', false, [
-                    P('T', 240, 160 - H, 0),
-                    P('I', 320, 80, 0),
-                    P('T', 480, 160 - H, 0),
-                    P('S', 240, 160, 0),
-                    P('R', 320, 160, 0),
-                    P('S', 480, 160, 0)
-                ]),
-                makeStage('きゅうきゅうしゃ', false, [
-                    P('I', 280, 100, 0),
-                    P('R', 240, 180, 0),
-                    P('R', 400, 180, 0),
-                    P('T', 480, 180 - H, 0),
-                    P('S', 280, 260, 0),
-                    P('S', 440, 260, 0)
-                ]),
-                makeStage('ロボット', false, [
-                    P('I', 320, 60, 0),
-                    P('R', 320, 140, 0),
-                    P('S', 240, 140, 0),
-                    P('S', 480, 140, 0),
-                    P('S', 280, 220, 0),
-                    P('S', 440, 220, 0)
-                ]),
-                makeStage('ピラミッド', false, [
-                    P('I', 320, 90, 0),
-                    P('I', 240, 170, 0),
-                    P('I', 400, 170, 0),
-                    P('R', 240, 250, 0),
-                    P('R', 400, 250, 0),
-                    P('T', 160, 330 - H, 0)
-                ]),
-                makeStage('フェリー', false, [
-                    P('T', 280, 160 - H, 0),
-                    P('I', 360, 80, 0),
-                    P('R', 200, 160, 0),
-                    P('R', 360, 160, 0),
-                    P('R', 280, 240, 0),
-                    P('S', 520, 160, 0)
-                ]),
-                makeStage('おやまのいえ', false, [
-                    P('T', 360, 80 - H, 0),
-                    P('I', 320, 80, 0),
-                    P('R', 320, 160, 0),
-                    P('I', 160, 160, 0),
-                    P('I', 480, 160, 0),
-                    P('R', 240, 240, 0),
-                    P('R', 400, 240, 0)
-                ]),
-                makeStage('おおきなはし', false, [
-                    P('I', 200, 90, 0),
-                    P('I', 440, 90, 0),
-                    P('R', 160, 170, 0),
-                    P('R', 320, 170, 0),
-                    P('R', 480, 170, 0),
-                    P('S', 200, 250, 0),
-                    P('S', 520, 250, 0)
-                ]),
-                makeStage('うさぎ', false, [
-                    P('T', 280, 90 - H, 0),
-                    P('T', 400, 90 - H, 0),
-                    P('R', 300, 90, 0),
-                    P('I', 300, 170, 0),
-                    P('R', 300, 250, 0),
-                    P('S', 260, 330, 0),
-                    P('S', 420, 330, 0)
+                makeStage('トラック', false, [
+                    P('R', 280, 220, 0, '#60a5fa'),
+                    P('S', 440, 220, 0, '#f87171'),
+                    P('S', 280, 140, 0, '#34d399'),
+                    P('T', 440, 220 - H, 0, '#fbbf24')
                 ]),
                 makeStage('きかんしゃ', false, [
-                    P('T', 200, 170 - H, 0),
-                    P('I', 360, 90, 0),
-                    P('S', 200, 170, 0),
-                    P('R', 280, 170, 0),
-                    P('R', 440, 170, 0),
-                    P('S', 240, 250, 0),
-                    P('S', 480, 250, 0)
+                    P('R', 320, 220, 0, '#60a5fa'),
+                    P('S', 240, 220, 0, '#f87171'),
+                    P('S', 240, 140, 0, '#fb923c'),
+                    P('T', 400, 220 - H, 0, '#fbbf24')
                 ]),
-                makeStage('とっきゅうれっしゃ', false, [
-                    P('I', 200, 100, 0),
-                    P('I', 440, 100, 0),
-                    P('R', 160, 180, 0),
-                    P('R', 320, 180, 0),
-                    P('R', 480, 180, 0),
-                    P('S', 200, 260, 0),
-                    P('S', 520, 260, 0)
+                makeStage('テントむら', false, [
+                    P('S', 240, 240, 0, '#f87171'),
+                    P('T', 240, 240 - H, 0, '#fbbf24'),
+                    P('R', 320, 240, 0, '#60a5fa'),
+                    P('T', 360, 240 - H, 0, '#34d399'),
+                    P('T', 480, 320 - H, 0, '#fb923c')
                 ]),
-                makeStage('おおきなとり', false, [
-                    P('T', 200, 150 - H, 0),
-                    P('I', 320, 70, 0),
-                    P('S', 200, 150, 0),
-                    P('R', 280, 150, 0),
-                    P('R', 440, 150, 0),
-                    P('T', 520, 150 - H, 0),
-                    P('S', 360, 230, 0)
+                makeStage('おうかん', false, [
+                    P('R', 240, 240, 0, '#60a5fa'),
+                    P('S', 400, 240, 0, '#f87171'),
+                    P('T', 240, 240 - H, 0, '#fbbf24'),
+                    P('T', 320, 240 - H, 0, '#fb923c'),
+                    P('T', 400, 240 - H, 0, '#a78bfa')
                 ]),
-                makeStage('タワーマンション', false, [
-                    P('I', 320, 20, 0),
-                    P('R', 320, 100, 0),
-                    P('S', 240, 180, 0),
-                    P('R', 320, 180, 0),
-                    P('S', 480, 180, 0),
-                    P('R', 240, 260, 0),
-                    P('R', 400, 260, 0)
+                makeStage('とけいだい', false, [
+                    P('S', 360, 120, 0, '#f87171'),
+                    P('T', 360, 120 - H, 0, '#fbbf24'),
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('T', 240, 280 - H, 0, '#34d399'),
+                    P('T', 480, 280 - H, 0, '#fb923c')
                 ]),
-                makeStage('うちゅうきょてん', false, [
-                    P('I', 320, 80, 0),
-                    P('T', 200, 160 - H, 0),
-                    P('T', 520, 160 - H, 0),
-                    P('S', 200, 160, 0),
-                    P('R', 280, 160, 0),
-                    P('S', 440, 160, 0),
-                    P('R', 240, 240, 0),
-                    P('R', 400, 240, 0)
+                makeStage('ふたごのとう', false, [
+                    P('R', 320, 280, 0, '#60a5fa'),
+                    P('S', 280, 200, 0, '#f87171'),
+                    P('S', 440, 200, 0, '#34d399'),
+                    P('T', 280, 200 - H, 0, '#fbbf24'),
+                    P('T', 440, 200 - H, 0, '#fb923c')
+                ]),
+                makeStage('かめ', false, [
+                    P('R', 320, 200, 0, '#34d399'),
+                    P('S', 240, 180, 0, '#f87171'),
+                    P('S', 300, 280, 0, '#60a5fa'),
+                    P('S', 420, 280, 0, '#38bdf8'),
+                    P('T', 480, 280 - H, 0, '#fbbf24')
+                ]),
+                makeStage('おしろ', false, [
+                    P('S', 240, 220, 0, '#f87171'),
+                    P('R', 320, 220, 0, '#60a5fa'),
+                    P('S', 480, 220, 0, '#fb923c'),
+                    P('T', 240, 220 - H, 0, '#fbbf24'),
+                    P('T', 360, 220 - H, 0, '#34d399'),
+                    P('T', 480, 220 - H, 0, '#a78bfa')
+                ]),
+                makeStage('きりん', false, [
+                    P('R', 320, 220, 0, '#fbbf24'),
+                    P('S', 280, 300, 0, '#fb923c'),
+                    P('S', 440, 300, 0, '#f87171'),
+                    P('S', 320, 140, 0, '#34d399'),
+                    P('T', 320, 140 - H, 0, '#60a5fa')
+                ]),
+                makeStage('たいこばし', false, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('S', 240, 240, 0, '#f87171'),
+                    P('S', 480, 240, 0, '#fb923c'),
+                    P('T', 240, 240 - H, 0, '#fbbf24'),
+                    P('T', 480, 240 - H, 0, '#34d399')
+                ]),
+                makeStage('でんしゃ', false, [
+                    P('R', 200, 220, 0, '#60a5fa'),
+                    P('R', 360, 220, 0, '#38bdf8'),
+                    P('S', 520, 220, 0, '#f87171'),
+                    P('T', 240, 220 - H, 0, '#fbbf24'),
+                    P('T', 520, 220 - H, 0, '#fb923c')
+                ]),
+                makeStage('ねこ', false, [
+                    P('R', 320, 220, 0, '#fb923c'),
+                    P('S', 240, 180, 0, '#f87171'),
+                    P('T', 240, 180 - H, 0, '#fbbf24'),
+                    P('S', 320, 300, 0, '#60a5fa'),
+                    P('T', 480, 300 - H, 0, '#a78bfa')
+                ]),
+                makeStage('こうじょう', false, [
+                    P('R', 240, 240, 0, '#60a5fa'),
+                    P('R', 400, 240, 0, '#38bdf8'),
+                    P('S', 240, 160, 0, '#f87171'),
+                    P('S', 240, 80, 0, '#fb923c'),
+                    P('T', 400, 240 - H, 0, '#fbbf24'),
+                    P('T', 480, 240 - H, 0, '#34d399')
                 ]),
                 makeStage('おおきなふね', false, [
-                    P('I', 240, 100, 0),
-                    P('I', 400, 100, 0),
-                    P('R', 160, 180, 0),
-                    P('R', 320, 180, 0),
-                    P('R', 480, 180, 0),
-                    P('T', 160, 180 - H, 0),
-                    P('T', 560, 180 - H, 0),
-                    P('R', 320, 260, 0)
+                    P('R', 240, 260, 0, '#60a5fa'),
+                    P('R', 400, 260, 0, '#38bdf8'),
+                    P('S', 360, 180, 0, '#f87171'),
+                    P('T', 360, 180 - H, 0, '#fbbf24'),
+                    P('T', 160, 340 - H, 0, '#34d399'),
+                    P('T', 560, 340 - H, 0, '#fb923c')
                 ]),
-                makeStage('おしろのまち', false, [
-                    P('T', 200, 120 - H, 0),
-                    P('I', 320, 40, 0),
-                    P('T', 520, 120 - H, 0),
-                    P('S', 200, 120, 0),
-                    P('R', 320, 120, 0),
-                    P('S', 520, 120, 0),
-                    P('R', 200, 200, 0),
-                    P('R', 440, 200, 0)
+                makeStage('マンション', false, [
+                    P('R', 280, 280, 0, '#60a5fa'),
+                    P('S', 440, 280, 0, '#f87171'),
+                    P('R', 320, 200, 0, '#38bdf8'),
+                    P('S', 360, 120, 0, '#fb923c'),
+                    P('T', 360, 120 - H, 0, '#fbbf24'),
+                    P('T', 200, 360 - H, 0, '#34d399')
                 ]),
-                makeStage('きょだいトラック', false, [
-                    P('I', 160, 100, 0),
-                    P('R', 360, 100, 0),
-                    P('R', 160, 180, 0),
-                    P('R', 320, 180, 0),
-                    P('R', 480, 180, 0),
-                    P('S', 200, 260, 0),
-                    P('S', 360, 260, 0),
-                    P('S', 520, 260, 0)
+                makeStage('キャンピングカー', false, [
+                    P('R', 240, 220, 0, '#60a5fa'),
+                    P('R', 400, 220, 0, '#38bdf8'),
+                    P('S', 280, 140, 0, '#f87171'),
+                    P('S', 440, 140, 0, '#fb923c'),
+                    P('T', 280, 140 - H, 0, '#fbbf24'),
+                    P('T', 560, 300 - H, 0, '#34d399')
                 ]),
-                makeStage('おうさまのしろ', false, [
-                    P('T', 360, 80 - H, 0),
-                    P('I', 320, 80, 0),
-                    P('I', 160, 160, 0),
-                    P('R', 320, 160, 0),
-                    P('I', 480, 160, 0),
-                    P('R', 160, 240, 0),
-                    P('R', 320, 240, 0),
-                    P('R', 480, 240, 0)
+                makeStage('うみべのまち', false, [
+                    P('S', 200, 240, 0, '#f87171'),
+                    P('T', 200, 240 - H, 0, '#fbbf24'),
+                    P('R', 280, 240, 0, '#60a5fa'),
+                    P('S', 440, 200, 0, '#34d399'),
+                    P('T', 440, 200 - H, 0, '#a78bfa'),
+                    P('S', 520, 240, 0, '#fb923c')
                 ]),
-                makeStage('きょだいロボット', false, [
-                    P('T', 360, 80 - H, 0),
-                    P('I', 320, 80, 0),
-                    P('S', 200, 160, 0),
-                    P('R', 280, 160, 0),
-                    P('R', 440, 160, 0),
-                    P('T', 200, 160 - H, 0),
-                    P('T', 520, 160 - H, 0),
-                    P('S', 280, 240, 0),
-                    P('S', 440, 240, 0)
+                makeStage('きょうりゅう', false, [
+                    P('R', 320, 200, 0, '#34d399'),
+                    P('S', 280, 280, 0, '#60a5fa'),
+                    P('S', 440, 280, 0, '#38bdf8'),
+                    P('S', 240, 140, 0, '#f87171'),
+                    P('T', 240, 140 - H, 0, '#fbbf24'),
+                    P('T', 480, 280 - H, 0, '#fb923c')
                 ]),
-                makeStage('みらいとし', false, [
-                    P('I', 320, 40, 0),
-                    P('I', 160, 120, 0),
-                    P('R', 320, 120, 0),
-                    P('I', 480, 120, 0),
-                    P('R', 160, 200, 0),
-                    P('R', 320, 200, 0),
-                    P('R', 480, 200, 0),
-                    P('S', 240, 280, 0),
-                    P('S', 480, 280, 0)
+                makeStage('おおきなロボット', false, [
+                    P('S', 360, 80, 0, '#f87171'),
+                    P('T', 360, 80 - H, 0, '#fbbf24'),
+                    P('R', 320, 160, 0, '#60a5fa'),
+                    P('T', 240, 240 - H, 0, '#34d399'),
+                    P('T', 480, 240 - H, 0, '#34d399'),
+                    P('S', 280, 240, 0, '#fb923c'),
+                    P('S', 440, 240, 0, '#a78bfa')
+                ]),
+                makeStage('だいじょうさい', false, [
+                    P('R', 320, 260, 0, '#60a5fa'),
+                    P('S', 240, 260, 0, '#f87171'),
+                    P('S', 480, 260, 0, '#fb923c'),
+                    P('S', 360, 180, 0, '#34d399'),
+                    P('T', 240, 260 - H, 0, '#fbbf24'),
+                    P('T', 360, 180 - H, 0, '#a78bfa'),
+                    P('T', 480, 260 - H, 0, '#fbbf24')
                 ])
             ],
 
             // --------------------------------------------------------
-            // レベル4：点線あり・90度回転あり（全12問：4〜9ピース）
+            // レベル3：点線なし・4種類（S, R, T, I）・回転なし（全25問）
+            // --------------------------------------------------------
+            3: [
+                makeStage('おおきなやねのおうち', false, [
+                    P('R', 320, 240),
+                    P('I', 320, 160),
+                    P('T', 240, 320 - H)
+                ]),
+                makeStage('ながいおうち', false, [
+                    P('S', 240, 240),
+                    P('R', 320, 240),
+                    P('I', 320, 160)
+                ]),
+                makeStage('さんかくやま', false, [
+                    P('R', 320, 260),
+                    P('I', 320, 180),
+                    P('T', 240, 340 - H),
+                    P('T', 480, 340 - H)
+                ]),
+                makeStage('もりのおうち', false, [
+                    P('R', 320, 240),
+                    P('I', 320, 160),
+                    P('S', 480, 240),
+                    P('T', 480, 240 - H)
+                ]),
+                makeStage('テントとはた', false, [
+                    P('S', 240, 240),
+                    P('T', 240, 240 - H),
+                    P('I', 320, 240),
+                    P('S', 480, 240)
+                ]),
+                makeStage('おおきなもん', false, [
+                    P('R', 320, 220),
+                    P('I', 320, 140),
+                    P('S', 280, 300),
+                    P('S', 440, 300)
+                ]),
+                makeStage('きのこハウス', false, [
+                    P('S', 360, 260),
+                    P('I', 320, 180),
+                    P('T', 280, 340 - H),
+                    P('T', 440, 340 - H)
+                ]),
+                makeStage('ヨット', false, [
+                    P('R', 320, 260),
+                    P('S', 240, 260),
+                    P('I', 280, 180),
+                    P('T', 440, 260 - H),
+                    P('T', 160, 340 - H)
+                ]),
+                makeStage('はくぶつかん', false, [
+                    P('R', 240, 260),
+                    P('R', 400, 260),
+                    P('I', 320, 180),
+                    P('T', 240, 260 - H),
+                    P('T', 480, 260 - H)
+                ]),
+                makeStage('ツリーハウス', false, [
+                    P('S', 360, 280),
+                    P('R', 320, 200),
+                    P('I', 320, 120),
+                    P('T', 240, 280 - H),
+                    P('T', 480, 280 - H)
+                ]),
+                makeStage('トラック', false, [
+                    P('R', 240, 220),
+                    P('I', 240, 140),
+                    P('S', 400, 220),
+                    P('S', 480, 220),
+                    P('T', 480, 220 - H)
+                ]),
+                makeStage('ほしぞらのいえ', false, [
+                    P('S', 200, 240),
+                    P('T', 200, 240 - H),
+                    P('R', 280, 240),
+                    P('I', 280, 160),
+                    P('S', 440, 240)
+                ]),
+                makeStage('さんまいやね', false, [
+                    P('R', 240, 260),
+                    P('S', 400, 260),
+                    P('S', 480, 260),
+                    P('I', 240, 180),
+                    P('I', 400, 180)
+                ]),
+                makeStage('ひこうせん', false, [
+                    P('R', 320, 200),
+                    P('I', 320, 120),
+                    P('S', 360, 280),
+                    P('T', 240, 280 - H),
+                    P('T', 480, 280 - H)
+                ]),
+                makeStage('おしろのいりぐち', false, [
+                    P('S', 240, 240),
+                    P('S', 480, 240),
+                    P('R', 320, 200),
+                    P('I', 320, 120),
+                    P('T', 240, 240 - H),
+                    P('T', 480, 240 - H)
+                ]),
+                makeStage('サーカスごや', false, [
+                    P('R', 240, 240),
+                    P('R', 400, 240),
+                    P('I', 240, 160),
+                    P('I', 400, 160),
+                    P('T', 160, 320 - H),
+                    P('T', 560, 320 - H)
+                ]),
+                makeStage('みなとのそうこ', false, [
+                    P('R', 240, 280),
+                    P('R', 400, 280),
+                    P('I', 240, 200),
+                    P('I', 400, 200),
+                    P('S', 160, 280),
+                    P('T', 160, 280 - H)
+                ]),
+                makeStage('ふねのパレード', false, [
+                    P('R', 200, 260),
+                    P('I', 200, 180),
+                    P('R', 360, 260),
+                    P('S', 440, 180),
+                    P('T', 440, 180 - H),
+                    P('T', 520, 340 - H)
+                ]),
+                makeStage('おおきなかめ', false, [
+                    P('R', 320, 200),
+                    P('I', 320, 120),
+                    P('S', 240, 200),
+                    P('S', 300, 280),
+                    P('S', 420, 280),
+                    P('T', 480, 280 - H)
+                ]),
+                makeStage('キングロボ', false, [
+                    P('I', 320, 100),
+                    P('R', 320, 180),
+                    P('S', 240, 180),
+                    P('S', 480, 180),
+                    P('S', 280, 260),
+                    P('S', 440, 260)
+                ]),
+                makeStage('きかんしゃ', false, [
+                    P('R', 240, 240),
+                    P('R', 400, 240),
+                    P('I', 400, 160),
+                    P('S', 240, 160),
+                    P('T', 240, 160 - H),
+                    P('T', 560, 320 - H)
+                ]),
+                makeStage('おおわし', false, [
+                    P('I', 200, 140),
+                    P('S', 360, 140),
+                    P('I', 440, 140),
+                    P('T', 360, 140 - H),
+                    P('R', 320, 220),
+                    P('S', 360, 300)
+                ]),
+                makeStage('まちのえき', false, [
+                    P('R', 200, 240),
+                    P('R', 360, 240),
+                    P('S', 520, 240),
+                    P('I', 200, 160),
+                    P('S', 360, 160),
+                    P('T', 360, 160 - H),
+                    P('T', 520, 240 - H)
+                ]),
+                makeStage('ゆうえんち', false, [
+                    P('S', 160, 260),
+                    P('T', 160, 260 - H),
+                    P('R', 240, 260),
+                    P('I', 240, 180),
+                    P('R', 400, 260),
+                    P('I', 400, 180),
+                    P('S', 560, 260)
+                ]),
+                makeStage('さいきょうのおしろ', false, [
+                    P('S', 160, 260),
+                    P('T', 160, 260 - H),
+                    P('R', 240, 260),
+                    P('R', 400, 260),
+                    P('S', 560, 260),
+                    P('T', 560, 260 - H),
+                    P('I', 240, 180),
+                    P('I', 400, 180)
+                ])
+            ],
+
+            // --------------------------------------------------------
+            // レベル4：点線あり・90度回転あり（全12問）
             // --------------------------------------------------------
             4: [
-                // Q1-Q3 (4〜6ピース)
-                makeStage('ロケット', true, [
-                    P('T', 360, 100 - H, 0, '#f87171'),
-                    P('R', 360, 100, 90, '#60a5fa'),
-                    P('T', 360 - H, 180, 270, '#fbbf24'),
-                    P('T', 440, 180, 90, '#34d399')
+                makeStage('たてながタワー', true, [
+                    P('R', 360, 140, 90, '#60a5fa'),
+                    P('T', 360, 140 - H, 0, '#fbbf24'),
+                    P('S', 360, 300, 0, '#f87171')
                 ]),
-                makeStage('おさかな', true, [
-                    P('T', 280 - H, 150, 270, '#f87171'),
-                    P('R', 280, 150, 0, '#60a5fa'),
-                    P('T', 440, 150, 270, '#fbbf24'),
-                    P('T', 320, 150 - H, 0, '#fb923c'),
-                    P('I', 280, 230, 180, '#34d399')
+                makeStage('さかな', true, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('T', 480, 200, 90, '#fbbf24'),
+                    P('T', 320 - H, 200, 270, '#34d399')
+                ]),
+                makeStage('アイスクリーム', true, [
+                    P('S', 360, 140, 0, '#f87171'),
+                    P('T', 360, 140 - H, 0, '#fbbf24'),
+                    P('I', 320, 220, 180, '#fb923c')
                 ]),
                 makeStage('ちょうちょ', true, [
-                    P('T', 360, 130 - H, 180, '#f87171'),
-                    P('R', 360, 130, 90, '#60a5fa'),
-                    P('T', 360 - H, 130, 270, '#fbbf24'),
-                    P('T', 360 - H, 210, 270, '#f472b6'),
-                    P('T', 440, 130, 90, '#34d399'),
-                    P('T', 440, 210, 90, '#a78bfa')
+                    P('R', 360, 160, 90, '#60a5fa'),
+                    P('I', 440, 160, 90, '#f87171'),
+                    P('I', 280, 160, 270, '#fbbf24')
                 ]),
-
-                // Q4-Q6 (4〜5ピース)
-                makeStage('ジェットき', true, [
-                    P('R', 360, 100, 90, '#60a5fa'),
-                    P('I', 280, 100, 270, '#f87171'),
-                    P('I', 440, 100, 90, '#fbbf24'),
-                    P('T', 360, 260, 180, '#34d399')
+                makeStage('よことびロケット', true, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('T', 480, 200, 90, '#f87171'),
+                    P('T', 320, 200 - H, 0, '#fbbf24'),
+                    P('T', 320, 280, 180, '#fb923c')
                 ]),
-                makeStage('ヨット', true, [
-                    P('R', 360, 80, 90, '#60a5fa'),
-                    P('I', 440, 80, 90, '#fbbf24'),
-                    P('S', 360, 240, 0, '#f87171'),
-                    P('T', 360 - H, 240, 270, '#34d399'),
-                    P('T', 440, 240, 90, '#a78bfa')
+                makeStage('やじるし', true, [
+                    P('R', 240, 200, 0, '#60a5fa'),
+                    P('S', 400, 200, 0, '#34d399'),
+                    P('I', 480, 160, 90, '#f87171'),
+                    P('T', 240 - H, 200, 270, '#fbbf24')
                 ]),
-                makeStage('ロボット', true, [
-                    P('S', 360, 40, 0, '#fbbf24'),
-                    P('S', 360, 120, 0, '#60a5fa'),
-                    P('T', 360 - H, 120, 270, '#f87171'),
-                    P('T', 440, 120, 90, '#34d399'),
-                    P('R', 360, 200, 90, '#a78bfa')
+                makeStage('チューリップ', true, [
+                    P('R', 360, 200, 90, '#34d399'),
+                    P('I', 320, 120, 180, '#f87171'),
+                    P('T', 440, 240, 90, '#10b981'),
+                    P('T', 360 - H, 240, 270, '#10b981')
                 ]),
-
-                // Q7-Q9 (6〜7ピース)
-                makeStage('スーパーロケット', true, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('R', 360, 90, 90, '#60a5fa'),
-                    P('I', 280, 90, 270, '#fbbf24'),
-                    P('I', 440, 90, 90, '#34d399'),
-                    P('T', 320, 250, 180, '#fb923c'),
-                    P('T', 400, 250, 180, '#a78bfa')
+                makeStage('きりん', true, [
+                    P('R', 320, 220, 0, '#fbbf24'),
+                    P('R', 400, 60, 90, '#fb923c'),
+                    P('T', 480, 60, 90, '#f87171'),
+                    P('T', 320, 300, 180, '#34d399'),
+                    P('T', 400, 300, 180, '#60a5fa')
                 ]),
-                makeStage('ヘリコプター', true, [
-                    P('I', 240, 90, 180, '#fbbf24'),
-                    P('I', 400, 90, 180, '#fb923c'),
-                    P('T', 240 - H, 170, 270, '#34d399'),
-                    P('S', 240, 170, 0, '#a78bfa'),
-                    P('R', 320, 170, 0, '#60a5fa'),
-                    P('T', 480, 170, 90, '#f87171')
+                makeStage('ひこうき', true, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('I', 320, 120, 0, '#38bdf8'),
+                    P('I', 320, 280, 180, '#34d399'),
+                    P('T', 480, 200, 90, '#f87171'),
+                    P('T', 320 - H, 200, 270, '#fbbf24')
                 ]),
-                makeStage('おおきなクジラ', true, [
-                    P('T', 320, 110 - H, 0, '#2dd4bf'),
-                    P('R', 320, 110, 90, '#60a5fa'),
-                    P('I', 400, 110, 90, '#818cf8'),
-                    P('S', 240, 150, 0, '#34d399'),
-                    P('T', 240 - H, 110, 270, '#fbbf24'),
-                    P('T', 240 - H, 190, 270, '#fb923c'),
-                    P('T', 320, 270, 180, '#f87171')
+                makeStage('かざぐるま', true, [
+                    P('S', 360, 200, 0, '#60a5fa'),
+                    P('T', 360, 200 - H, 0, '#f87171'),
+                    P('T', 440, 200, 90, '#fbbf24'),
+                    P('T', 360, 280, 180, '#34d399'),
+                    P('T', 360 - H, 200, 270, '#a78bfa')
                 ]),
-
-                // Q10-Q12 (8〜9ピース)
-                makeStage('ちょうとっきゅう', true, [
-                    P('I', 160, 120, 0, '#f87171'),
-                    P('I', 320, 120, 0, '#fb923c'),
-                    P('R', 160, 200, 0, '#60a5fa'),
-                    P('R', 320, 200, 0, '#34d399'),
-                    P('R', 480, 120, 90, '#a78bfa'),
-                    P('I', 560, 120, 90, '#fbbf24'),
-                    P('S', 200, 280, 0, '#2dd4bf'),
-                    P('S', 440, 280, 0, '#f472b6')
+                makeStage('ペンギン', true, [
+                    P('R', 360, 140, 90, '#60a5fa'),
+                    P('T', 360, 140 - H, 0, '#fbbf24'),
+                    P('T', 440, 180, 90, '#38bdf8'),
+                    P('T', 360 - H, 180, 270, '#38bdf8'),
+                    P('I', 320, 300, 0, '#fb923c')
                 ]),
-                makeStage('おおきなうちゅうせん', true, [
-                    P('T', 360, 90 - H, 0, '#f87171'),
-                    P('R', 360, 90, 90, '#60a5fa'),
-                    P('R', 280, 90, 90, '#34d399'),
-                    P('R', 440, 90, 90, '#a78bfa'),
-                    P('I', 200, 90, 270, '#fbbf24'),
-                    P('I', 520, 90, 90, '#fb923c'),
-                    P('T', 280, 250, 180, '#f472b6'),
-                    P('T', 440, 250, 180, '#2dd4bf')
-                ]),
-                makeStage('きょだいロボット', true, [
-                    P('T', 360, 80 - H, 0, '#f87171'),
-                    P('S', 360, 80, 0, '#fbbf24'),
-                    P('S', 320, 160, 0, '#60a5fa'),
-                    P('S', 400, 160, 0, '#818cf8'),
-                    P('T', 320 - H, 160, 270, '#34d399'),
-                    P('T', 480, 160, 90, '#2dd4bf'),
-                    P('T', 360, 240, 180, '#fb923c'),
-                    P('R', 280, 240, 90, '#a78bfa'),
-                    P('R', 440, 240, 90, '#f472b6')
+                makeStage('おおきなヨット', true, [
+                    P('R', 320, 260, 0, '#60a5fa'),
+                    P('T', 320 - H, 260, 270, '#38bdf8'),
+                    P('T', 480, 260, 90, '#38bdf8'),
+                    P('R', 360, 100, 90, '#fb923c'),
+                    P('I', 440, 100, 90, '#f87171'),
+                    P('T', 360 - H, 140, 270, '#fbbf24')
                 ])
             ],
 
             // --------------------------------------------------------
-            // レベル5：点線なし・90度回転あり（全10問：5〜7ピース）
+            // レベル5：点線なし・90度回転あり（全31問・最大12ピース）
             // --------------------------------------------------------
             5: [
+                // 第1問：おほしさま（5ピース）
                 makeStage('おほしさま', false, [
-                    P('S', 360, 160, 0, '#fbbf24'),
-                    P('T', 360, 160 - H, 0, '#f87171'),
-                    P('T', 440, 160, 90, '#60a5fa'),
-                    P('T', 360, 240, 180, '#34d399'),
-                    P('T', 360 - H, 160, 270, '#a78bfa')
+                    P('S', 360, 180, 0, '#fbbf24'),
+                    P('T', 360, 180 - H, 0, '#f87171'),
+                    P('T', 440, 180, 90, '#fb923c'),
+                    P('T', 360, 260, 180, '#34d399'),
+                    P('T', 360 - H, 180, 270, '#60a5fa')
                 ]),
-                makeStage('スペースシップ', false, [
-                    P('T', 360, 110 - H, 0, '#f87171'),
-                    P('R', 360, 110, 90, '#60a5fa'),
-                    P('I', 280, 110, 270, '#fbbf24'),
-                    P('I', 440, 110, 90, '#34d399'),
-                    P('T', 360, 270, 180, '#fb923c')
-                ]),
+                // 第2問：とびうお（5ピース）
                 makeStage('とびうお', false, [
-                    P('I', 320, 80, 0, '#fbbf24'),
-                    P('T', 320 - H, 160, 90, '#a78bfa'),
-                    P('R', 320, 160, 0, '#60a5fa'),
-                    P('S', 480, 160, 0, '#34d399'),
-                    P('T', 560, 160, 90, '#f87171'),
-                    P('T', 360, 240, 180, '#fb923c')
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('T', 480, 200, 90, '#f87171'),
+                    P('T', 320 - H, 200, 270, '#a78bfa'),
+                    P('I', 320, 120, 0, '#34d399'),
+                    P('T', 360, 280, 180, '#fbbf24')
                 ]),
-                makeStage('きょだいカニ', false, [
-                    P('T', 360, 160 - H, 0, '#fb923c'),
-                    P('R', 320, 160, 0, '#f87171'),
-                    P('I', 320, 240, 180, '#f472b6'),
+                // 第3問：ロケット（6ピース）
+                makeStage('ロケット', false, [
+                    P('R', 360, 90, 90, '#60a5fa'),
+                    P('T', 360, 90 - H, 0, '#f87171'),
+                    P('T', 440, 170, 90, '#fbbf24'),
+                    P('T', 360 - H, 170, 270, '#fbbf24'),
+                    P('S', 360, 250, 0, '#34d399'),
+                    P('T', 360, 330, 180, '#fb923c')
+                ]),
+                // 第4問：ちょうちょ（6ピース）
+                makeStage('ちょうちょ', false, [
+                    P('R', 360, 140, 90, '#60a5fa'),
+                    P('S', 440, 140, 0, '#f87171'),
+                    P('S', 280, 140, 0, '#fb923c'),
+                    P('T', 520, 140, 90, '#fbbf24'),
+                    P('T', 280 - H, 140, 270, '#a78bfa'),
+                    P('I', 320, 300, 180, '#34d399')
+                ]),
+                // 第5問：かぶとむし（6ピース）
+                makeStage('かぶとむし', false, [
+                    P('S', 360, 100, 0, '#fb923c'),
+                    P('T', 360, 100 - H, 0, '#fbbf24'),
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('T', 480, 180, 90, '#f87171'),
+                    P('T', 320 - H, 180, 270, '#f87171'),
+                    P('I', 320, 260, 180, '#34d399')
+                ]),
+                // 第6問：スペースシャトル（6ピース）
+                makeStage('スペースシャトル', false, [
+                    P('R', 360, 90, 90, '#60a5fa'),
+                    P('T', 360, 90 - H, 0, '#f87171'),
+                    P('I', 440, 90, 90, '#34d399'),
+                    P('I', 280, 90, 270, '#34d399'),
+                    P('S', 360, 250, 0, '#fbbf24'),
+                    P('T', 360, 330, 180, '#fb923c')
+                ]),
+                // 第7問：つばめ（7ピース）
+                makeStage('つばめ', false, [
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('T', 480, 180, 90, '#f87171'),
+                    P('I', 320, 100, 0, '#34d399'),
+                    P('T', 360, 260, 180, '#fbbf24'),
+                    P('S', 240, 180, 0, '#38bdf8'),
+                    P('T', 240 - H, 180, 270, '#a78bfa'),
+                    P('T', 240, 180 - H, 0, '#fb923c')
+                ]),
+                // 第8問：しんかんせん（6ピース）
+                makeStage('しんかんせん', false, [
+                    P('R', 280, 180, 0, '#60a5fa'),
+                    P('R', 440, 100, 90, '#38bdf8'),
+                    P('I', 520, 100, 90, '#f87171'),
+                    P('T', 280 - H, 180, 270, '#a78bfa'),
+                    P('I', 280, 260, 180, '#34d399'),
+                    P('T', 320, 180 - H, 0, '#fbbf24')
+                ]),
+                // 第9問：おおきなワシ（7ピース）
+                makeStage('おおきなワシ', false, [
+                    P('R', 320, 180, 0, '#fb923c'),
+                    P('T', 360, 180 - H, 0, '#fbbf24'),
+                    P('I', 320, 260, 180, '#a78bfa'),
                     P('R', 240, 120, 90, '#60a5fa'),
-                    P('R', 480, 120, 90, '#34d399'),
-                    P('T', 240 - H, 120, 270, '#fbbf24'),
-                    P('T', 560, 120, 90, '#a78bfa')
+                    P('I', 160, 120, 270, '#f87171'),
+                    P('R', 480, 120, 90, '#38bdf8'),
+                    P('I', 560, 120, 90, '#34d399')
                 ]),
-                makeStage('ペンギン', false, [
-                    P('S', 360, 40, 0, '#60a5fa'),
-                    P('T', 440, 40, 90, '#fbbf24'),
-                    P('R', 360, 120, 90, '#818cf8'),
-                    P('T', 360 - H, 120, 270, '#34d399'),
-                    P('T', 440, 160, 90, '#2dd4bf'),
-                    P('R', 320, 280, 0, '#fb923c')
+                // 第10問：おおきなヨット（7ピース）
+                makeStage('おおきなヨット', false, [
+                    P('S', 360, 260, 0, '#60a5fa'),
+                    P('T', 360 - H, 260, 270, '#38bdf8'),
+                    P('T', 440, 260, 90, '#38bdf8'),
+                    P('R', 360, 100, 90, '#fb923c'),
+                    P('I', 440, 100, 90, '#f87171'),
+                    P('T', 360 - H, 100, 270, '#fbbf24'),
+                    P('T', 360 - H, 180, 270, '#34d399')
                 ]),
-                makeStage('ひこうき', false, [
-                    P('T', 280, 160 - H, 0, '#f87171'),
-                    P('T', 360, 160 - H, 0, '#fbbf24'),
-                    P('T', 280 - H, 160, 270, '#a78bfa'),
-                    P('R', 280, 160, 0, '#60a5fa'),
-                    P('T', 440, 160, 90, '#34d399'),
-                    P('I', 280, 240, 180, '#fb923c')
+                // 第11問：せんすいかん（6ピース）
+                makeStage('せんすいかん', false, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('T', 480, 200, 90, '#f87171'),
+                    P('S', 360, 120, 0, '#fbbf24'),
+                    P('T', 360 - H, 120, 270, '#fb923c'),
+                    P('T', 320 - H, 200, 270, '#a78bfa'),
+                    P('I', 320, 280, 180, '#34d399')
                 ]),
-                makeStage('トンボ', false, [
-                    P('S', 360, 40, 0, '#f87171'),
-                    P('R', 360, 120, 90, '#60a5fa'),
-                    P('R', 200, 120, 0, '#fbbf24'),
-                    P('R', 440, 120, 0, '#34d399'),
-                    P('T', 360 - H, 200, 270, '#a78bfa'),
-                    P('T', 440, 200, 90, '#2dd4bf'),
+                // 第12問：チューリップ（6ピース）
+                makeStage('チューリップ', false, [
+                    P('I', 320, 120, 180, '#f87171'),
+                    P('T', 320, 120 - H, 0, '#fb923c'),
+                    P('T', 400, 120 - H, 0, '#fbbf24'),
+                    P('R', 360, 200, 90, '#34d399'),
+                    P('T', 440, 240, 90, '#10b981'),
+                    P('T', 360 - H, 240, 270, '#10b981')
+                ]),
+                // 第13問：うみガメ（7ピース）
+                makeStage('うみガメ', false, [
+                    P('R', 320, 180, 0, '#34d399'),
+                    P('T', 480, 180, 90, '#fbbf24'),
+                    P('T', 320 - H, 180, 270, '#a78bfa'),
+                    P('T', 320, 180 - H, 0, '#60a5fa'),
+                    P('T', 400, 180 - H, 0, '#38bdf8'),
+                    P('T', 320, 260, 180, '#fb923c'),
+                    P('T', 400, 260, 180, '#f87171')
+                ]),
+                // 第14問：きつね（7ピース）
+                makeStage('きつね', false, [
+                    P('R', 320, 200, 0, '#fb923c'),
+                    P('S', 240, 160, 0, '#f87171'),
+                    P('T', 240, 160 - H, 0, '#fbbf24'),
+                    P('T', 240 - H, 160, 270, '#a78bfa'),
+                    P('T', 320, 280, 180, '#60a5fa'),
+                    P('T', 400, 280, 180, '#38bdf8'),
+                    P('I', 480, 140, 90, '#34d399')
+                ]),
+                // 第15問：ふくろう（6ピース）
+                makeStage('ふくろう', false, [
+                    P('R', 320, 120, 0, '#fb923c'),
+                    P('T', 320, 120 - H, 0, '#fbbf24'),
+                    P('T', 400, 120 - H, 0, '#fbbf24'),
+                    P('R', 360, 200, 90, '#60a5fa'),
+                    P('I', 440, 200, 90, '#34d399'),
+                    P('I', 280, 200, 270, '#f87171')
+                ]),
+                // 第16問：きょうりゅう（7ピース）
+                makeStage('きょうりゅう', false, [
+                    P('R', 280, 200, 0, '#34d399'),
+                    P('T', 320, 200 - H, 0, '#fbbf24'),
+                    P('R', 440, 100, 90, '#10b981'),
+                    P('T', 520, 100, 90, '#f87171'),
+                    P('T', 280 - H, 200, 270, '#a78bfa'),
+                    P('T', 280, 280, 180, '#60a5fa'),
                     P('T', 360, 280, 180, '#fb923c')
                 ]),
-                makeStage('しんかんせん', false, [
-                    P('I', 280, 120, 0, '#fbbf24'),
-                    P('T', 280 - H, 200, 270, '#f87171'),
-                    P('R', 280, 200, 0, '#60a5fa'),
-                    P('R', 440, 120, 90, '#34d399'),
-                    P('I', 520, 120, 90, '#a78bfa'),
-                    P('I', 280, 280, 180, '#fb923c')
+                // 第17問：イカ（7ピース）
+                makeStage('イカ', false, [
+                    P('I', 320, 70, 0, '#f87171'),
+                    P('S', 360, 150, 0, '#fb923c'),
+                    P('R', 320, 230, 0, '#60a5fa'),
+                    P('T', 320 - H, 230, 270, '#fbbf24'),
+                    P('T', 480, 230, 90, '#fbbf24'),
+                    P('T', 320, 310, 180, '#34d399'),
+                    P('T', 400, 310, 180, '#a78bfa')
                 ]),
-                makeStage('おおきなワシ', false, [
-                    P('T', 360, 160 - H, 0, '#fbbf24'),
+                // 第18問：はくちょう（6ピース）
+                makeStage('はくちょう', false, [
+                    P('R', 300, 220, 0, '#60a5fa'),
+                    P('I', 300, 140, 0, '#34d399'),
+                    P('T', 300 - H, 220, 270, '#a78bfa'),
+                    P('R', 460, 140, 90, '#38bdf8'),
+                    P('T', 540, 140, 90, '#fbbf24'),
+                    P('T', 540, 220, 90, '#f87171')
+                ]),
+                // 第19問：ぞう（7ピース）
+                makeStage('ぞう', false, [
+                    P('R', 280, 180, 0, '#60a5fa'),
+                    P('I', 280, 100, 0, '#38bdf8'),
+                    P('T', 280 - H, 180, 270, '#a78bfa'),
+                    P('T', 280, 260, 180, '#34d399'),
+                    P('T', 360, 260, 180, '#fb923c'),
+                    P('R', 440, 180, 90, '#f87171'),
+                    P('T', 520, 260, 90, '#fbbf24')
+                ]),
+                // 第20問：スーパーロボット（8ピース）
+                makeStage('スーパーロボット', false, [
+                    P('S', 360, 100, 0, '#f87171'),
+                    P('T', 360, 100 - H, 0, '#fbbf24'),
+                    P('T', 360 - H, 100, 270, '#fb923c'),
+                    P('T', 440, 100, 90, '#fb923c'),
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('R', 240, 180, 90, '#38bdf8'),
+                    P('R', 480, 180, 90, '#38bdf8'),
+                    P('I', 320, 260, 180, '#34d399')
+                ]),
+                // 第21問：クワガタムシ（8ピース）
+                makeStage('クワガタムシ', false, [
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('I', 320, 280, 180, '#a78bfa'),
+                    P('R', 240, 80, 90, '#f87171'),
+                    P('R', 480, 80, 90, '#f87171'),
+                    P('T', 320, 80, 90, '#fbbf24'),
+                    P('T', 480 - H, 80, 270, '#fbbf24'),
+                    P('T', 240 - H, 160, 270, '#34d399'),
+                    P('T', 560, 160, 90, '#34d399')
+                ]),
+                // 第22問：ひのとり（9ピース）
+                makeStage('ひのとり', false, [
+                    P('R', 360, 140, 90, '#f87171'),
+                    P('T', 360, 140 - H, 0, '#fbbf24'),
+                    P('T', 360, 300, 180, '#a78bfa'),
+                    P('S', 280, 160, 0, '#fb923c'),
+                    P('S', 440, 160, 0, '#fb923c'),
+                    P('I', 200, 120, 270, '#60a5fa'),
+                    P('I', 520, 120, 90, '#60a5fa'),
+                    P('T', 280, 160 - H, 0, '#34d399'),
+                    P('T', 440, 160 - H, 0, '#34d399')
+                ]),
+                // 第23問：ヘリコプター（8ピース）
+                makeStage('ヘリコプター', false, [
+                    P('S', 360, 100, 0, '#fb923c'),
+                    P('T', 360 - H, 100, 270, '#fbbf24'),
+                    P('T', 440, 100, 90, '#fbbf24'),
+                    P('T', 360, 100 - H, 0, '#f87171'),
+                    P('R', 320, 180, 0, '#60a5fa'),
+                    P('T', 480, 180, 90, '#38bdf8'),
+                    P('I', 320, 260, 180, '#34d399'),
+                    P('T', 320 - H, 180, 270, '#a78bfa')
+                ]),
+                // 第24問：サソリ（8ピース）
+                makeStage('サソリ', false, [
+                    P('R', 300, 200, 0, '#60a5fa'),
+                    P('R', 220, 100, 90, '#a78bfa'),
+                    P('R', 460, 140, 90, '#fb923c'),
+                    P('T', 300, 100, 90, '#f87171'),
+                    P('T', 540, 140, 90, '#fbbf24'),
+                    P('T', 540, 220, 90, '#fbbf24'),
+                    P('T', 300, 280, 180, '#34d399'),
+                    P('T', 380, 280, 180, '#34d399')
+                ]),
+                // 第25問：うちゅうステーション（9ピース）
+                makeStage('うちゅうステーション', false, [
+                    P('R', 360, 140, 90, '#60a5fa'),
+                    P('I', 320, 60, 0, '#34d399'),
+                    P('I', 320, 300, 180, '#a78bfa'),
+                    P('S', 280, 180, 0, '#fbbf24'),
+                    P('S', 440, 180, 0, '#fbbf24'),
+                    P('R', 200, 140, 90, '#38bdf8'),
+                    P('R', 520, 140, 90, '#38bdf8'),
+                    P('T', 200 - H, 180, 270, '#f87171'),
+                    P('T', 600, 180, 90, '#fb923c')
+                ]),
+                // 第26問：おおきなおしろ（10ピース）
+                makeStage('おおきなおしろ', false, [
+                    P('R', 360, 140, 90, '#60a5fa'),
+                    P('T', 360, 140 - H, 0, '#f87171'),
+                    P('S', 280, 220, 0, '#fbbf24'),
+                    P('S', 440, 220, 0, '#fbbf24'),
+                    P('R', 200, 160, 90, '#38bdf8'),
+                    P('R', 520, 160, 90, '#38bdf8'),
+                    P('T', 200, 160 - H, 0, '#fb923c'),
+                    P('T', 520, 160 - H, 0, '#fb923c'),
+                    P('I', 120, 160, 270, '#34d399'),
+                    P('I', 600, 160, 90, '#a78bfa')
+                ]),
+                // 第27問：ドラゴン（10ピース）
+                makeStage('ドラゴン', false, [
+                    P('R', 280, 200, 0, '#34d399'),
+                    P('I', 280, 120, 0, '#10b981'),
+                    P('R', 440, 120, 90, '#60a5fa'),
+                    P('S', 520, 120, 0, '#f87171'),
+                    P('T', 520, 120 - H, 0, '#fbbf24'),
+                    P('T', 600, 120, 90, '#fb923c'),
+                    P('S', 200, 200, 0, '#38bdf8'),
+                    P('T', 200 - H, 200, 270, '#a78bfa'),
+                    P('T', 280, 280, 180, '#fb923c'),
+                    P('T', 360, 280, 180, '#fbbf24')
+                ]),
+                // 第28問：ごうかきゃくせん（10ピース）
+                makeStage('ごうかきゃくせん', false, [
+                    P('R', 240, 240, 0, '#60a5fa'),
+                    P('R', 400, 240, 0, '#38bdf8'),
+                    P('T', 560, 240, 90, '#f87171'),
+                    P('T', 240 - H, 240, 270, '#a78bfa'),
+                    P('I', 320, 320, 180, '#34d399'),
+                    P('R', 280, 80, 90, '#fb923c'),
+                    P('R', 440, 80, 90, '#fb923c'),
+                    P('T', 280 - H, 80, 270, '#fbbf24'),
+                    P('T', 440 - H, 80, 270, '#fbbf24'),
+                    P('S', 360, 160, 0, '#f87171')
+                ]),
+                // 第29問：ウイングロボ（12ピース）
+                makeStage('ウイングロボ', false, [
+                    P('S', 360, 80, 0, '#f87171'),
+                    P('T', 360, 80 - H, 0, '#fbbf24'),
                     P('R', 320, 160, 0, '#60a5fa'),
-                    P('I', 320, 240, 180, '#fb923c'),
-                    P('R', 240, 120, 90, '#34d399'),
-                    P('R', 480, 120, 90, '#a78bfa'),
-                    P('I', 160, 120, 270, '#f87171'),
-                    P('I', 560, 120, 90, '#f472b6')
+                    P('S', 240, 140, 0, '#38bdf8'),
+                    P('S', 480, 140, 0, '#38bdf8'),
+                    P('I', 160, 100, 270, '#34d399'),
+                    P('I', 560, 100, 90, '#34d399'),
+                    P('I', 320, 240, 180, '#a78bfa'),
+                    P('S', 240, 220, 0, '#fb923c'),
+                    P('S', 480, 220, 0, '#fb923c'),
+                    P('T', 240, 300, 180, '#fbbf24'),
+                    P('T', 480, 300, 180, '#fbbf24')
                 ]),
-                makeStage('おおきなヨット', false, [
-                    P('T', 360, 80 - H, 0, '#f87171'),
-                    P('R', 360, 80, 90, '#60a5fa'),
-                    P('I', 440, 80, 90, '#fbbf24'),
-                    P('T', 360 - H, 160, 270, '#34d399'),
-                    P('S', 360, 240, 0, '#fb923c'),
-                    P('T', 360 - H, 240, 270, '#a78bfa'),
-                    P('T', 440, 240, 90, '#2dd4bf')
+                // 第30問：ごうかきかんしゃ（12ピース）
+                makeStage('ごうかきかんしゃ', false, [
+                    P('S', 160, 200, 0, '#f87171'),
+                    P('T', 160, 200 - H, 0, '#fbbf24'),
+                    P('R', 240, 120, 90, '#fb923c'),
+                    P('T', 240, 120 - H, 0, '#a78bfa'),
+                    P('R', 320, 200, 0, '#60a5fa'),
+                    P('S', 480, 200, 0, '#38bdf8'),
+                    P('S', 480, 120, 0, '#34d399'),
+                    P('T', 480 - H, 120, 270, '#fbbf24'),
+                    P('T', 560, 200, 90, '#f87171'),
+                    P('T', 160, 280, 180, '#a78bfa'),
+                    P('T', 320, 280, 180, '#34d399'),
+                    P('T', 480, 280, 180, '#fb923c')
+                ]),
+                // 第31問：そらとぶおしろ（12ピース）
+                makeStage('そらとぶおしろ', false, [
+                    P('S', 360, 120, 0, '#60a5fa'),
+                    P('T', 360, 120 - H, 0, '#f87171'),
+                    P('R', 320, 200, 0, '#38bdf8'),
+                    P('S', 240, 160, 0, '#fbbf24'),
+                    P('T', 240, 160 - H, 0, '#fb923c'),
+                    P('S', 480, 160, 0, '#fbbf24'),
+                    P('T', 480, 160 - H, 0, '#fb923c'),
+                    P('I', 160, 120, 270, '#34d399'),
+                    P('I', 560, 120, 90, '#34d399'),
+                    P('I', 320, 280, 180, '#a78bfa'),
+                    P('T', 240, 240, 180, '#f87171'),
+                    P('T', 480, 240, 180, '#f87171')
                 ])
+            ],
+
+            // --------------------------------------------------------
+            // レベル6：点線なし・45度回転あり・本格タングラム（全4問）
+            // --------------------------------------------------------
+            6: [
+                // 第1問：すわるネコ（7ピース・全辺厳密密着）
+                makeStage('すわるネコ', false, [
+                    PV('SQ', 2, 265 + D, 350 - 2 * D, 45, '#fbbf24'),
+                    PV('TS', 0, 265 + D, 350 - 3 * D, 90, '#f87171'),
+                    PV('TS', 0, 265 + D, 350 - 3 * D, 270, '#fb923c'),
+                    PV('TM', 0, 265, 350, 225, '#34d399'),
+                    PV('TL', 0, 265, 350 - D, 270, '#60a5fa'),
+                    PV('TL', 0, 265 + D, 350, 225, '#3b82f6'),
+                    PV('PG', 3, 265 + D + 2 * A, 350, 315, '#a78bfa')
+                ]),
+
+                // 第2問：うさぎ（7ピース・全辺厳密密着・一意解）
+                ((ox, oy) => makeStage('うさぎ', false, [
+                    PV('PG', 3, ox + 2 * U, oy + 0 * U, 90, '#a78bfa'),
+                    PV('SQ', 0, ox + 2 * U, oy + 2 * U, 45, '#fbbf24'),
+                    PV('TS', 0, ox + 1 * U, oy + 5 * U, 270, '#f87171'),
+                    PV('TM', 0, ox + 2 * U, oy + 8 * U, 135, '#34d399'),
+                    PV('TL', 0, ox + 4 * U, oy + 6 * U, 90, '#60a5fa'),
+                    PV('TL', 0, ox + 4 * U, oy + 6 * U, 0, '#3b82f6'),
+                    PV('TS', 0, ox + 5 * U, oy + 7 * U, 270, '#fb923c')
+                ]))(400 - 3 * U, 20),
+
+                // 第3問：とぶトリ（7ピース・全辺厳密密着・一意解）
+                ((ox, oy) => makeStage('とぶトリ', false, [
+                    PV('TS', 0, ox + 5 * U, oy + 1 * U, 0, '#f87171'),
+                    PV('TL', 0, ox + 3 * U, oy + 4 * U, 180, '#60a5fa'),
+                    PV('TL', 0, ox + 7 * U, oy + 4 * U, 180, '#3b82f6'),
+                    PV('SQ', 0, ox + 5 * U, oy + 2 * U, 45, '#fbbf24'),
+                    PV('PG', 3, ox + 4 * U, oy + 3 * U, 90, '#a78bfa'),
+                    PV('TM', 0, ox + 5 * U, oy + 6 * U, 225, '#34d399'),
+                    PV('TS', 0, ox + 6 * U, oy + 7 * U, 180, '#fb923c')
+                ]))(400 - 5 * U, 55 - U),
+
+                // 第4問：おさかな（7ピース・全辺厳密密着・一意解）
+                ((ox, oy) => makeStage('おさかな', false, [
+                    PV('TS', 0, ox + 6 * U, oy + 2 * U, 90, '#f87171'),
+                    PV('TL', 0, ox + 6 * U, oy + 2 * U, 0, '#60a5fa'),
+                    PV('TL', 0, ox + 5 * U, oy + 6 * U, 180, '#3b82f6'),
+                    PV('TS', 0, ox + 5 * U, oy + 6 * U, 90, '#fb923c'),
+                    PV('PG', 0, ox + 3 * U, oy + 3 * U, 0, '#a78bfa'),
+                    PV('SQ', 0, ox + 2 * U, oy + 2 * U, 45, '#fbbf24'),
+                    PV('TM', 0, ox + 3 * U, oy + 4 * U, 45, '#34d399')
+                ]))(400 - 4.5 * U, 55 - U)
             ]
         };
 
@@ -1083,11 +1301,12 @@
 
         const SNAP_THRESHOLD = 42;
         const TAP_MOVE_LIMIT = 8;
-        const ROTATE_ANIM_MS = 200;
 
-        // 回転機能を有効にするレベルかどうかを判定（レベル4・5のみ有効）
-        function isRotationEnabled(level) {
-            return level === 4 || level === 5;
+        // レベルごとの回転角度ステップを取得（レベル4・5は90度、レベル6は45度、それ以外は回転なし）
+        function getRotationStep(level) {
+            if (level === 4 || level === 5) return 90;
+            if (level === 6) return 45;
+            return 0;
         }
 
         // 配列のランダムシャッフル（Fisher-Yates）
@@ -1196,9 +1415,9 @@
         // 4. 回転アニメーション & スナップ判定ロジック
         // ============================================================
 
-        // iPad Safariでも滑らかに90度時計回りが見えるよう requestAnimationFrame で回転
-        function rotatePiece90(pieceState) {
-            if (pieceState.snapped) return;
+        // iPad Safariでも滑らかに時計回り回転が見えるよう requestAnimationFrame で回転
+        function rotatePiece(pieceState, stepDeg) {
+            if (pieceState.snapped || !stepDeg) return;
 
             if (pieceState.animFrameId !== null) {
                 cancelAnimationFrame(pieceState.animFrameId);
@@ -1207,18 +1426,19 @@
             }
 
             const startRot = pieceState.visualRotation;
-            const endRot = startRot + 90;
-            pieceState.rotation = (pieceState.rotation + 90) % 360;
+            const endRot = startRot + stepDeg;
+            pieceState.rotation = (pieceState.rotation + stepDeg) % 360;
             pieceState.targetVisualRotation = endRot;
 
+            // 45度回転時は連続タップしやすいよう少し軽快なアニメーション時間に調整
+            const animDuration = stepDeg <= 45 ? 140 : 200;
             const startTime = performance.now();
 
             function step(now) {
                 const elapsed = now - startTime;
-                const progress = Math.min(1, elapsed / ROTATE_ANIM_MS);
-                // Ease-out cubic でクルッと自然な回転に
+                const progress = Math.min(1, elapsed / animDuration);
                 const eased = 1 - Math.pow(1 - progress, 3);
-                pieceState.visualRotation = startRot + 90 * eased;
+                pieceState.visualRotation = startRot + stepDeg * eased;
                 updatePieceTransform(pieceState);
 
                 if (progress < 1) {
@@ -1226,7 +1446,6 @@
                 } else {
                     pieceState.animFrameId = null;
                     pieceState.visualRotation = endRot;
-                    // 回転後に画面端からはみ出ないよう位置補正
                     const clamped = clampPosition(
                         pieceState.x,
                         pieceState.y,
@@ -1237,7 +1456,6 @@
                     pieceState.y = clamped.y;
                     updatePieceTransform(pieceState);
 
-                    // シルエット上で回転させて角度が合致したら自動吸着
                     trySnapPiece(pieceState);
                 }
             }
@@ -1247,7 +1465,7 @@
 
         // 角度が対称性を含めて一致しているかを判定
         function isRotationMatched(currentRot, targetRot, sym) {
-            const diff = (((currentRot - targetRot) % sym) + sym) % sym;
+            const diff = ((Math.round(currentRot - targetRot) % sym) + sym) % sym;
             return diff === 0;
         }
 
@@ -1276,7 +1494,6 @@
 
             if (!bestTarget) return false;
 
-            // 吸着確定
             bestTarget.isOccupied = true;
             pieceState.snapped = true;
             pieceState.x = bestTarget.targetX;
@@ -1288,7 +1505,6 @@
             pieceState.el.setAttribute('class', 'snapped');
             updatePieceTransform(pieceState);
 
-            // 固定済みピースは背面へ送り、残りのピースの操作を妨げない
             if (piecesGroup.firstChild) {
                 piecesGroup.insertBefore(pieceState.el, piecesGroup.firstChild);
             }
@@ -1331,112 +1547,152 @@
             }
 
             const stage = stages[currentStageIndex];
-            const rotEnabled = isRotationEnabled(currentLevel);
+            const rotStep = getRotationStep(currentLevel);
 
-            // ヘッダー表示の更新
-            currentLevelDisplay.textContent = rotEnabled
-                ? `Level ${currentLevel} - Q${currentStageIndex + 1}（タップで90どかいてん）`
+            currentLevelDisplay.textContent = rotStep > 0
+                ? `Level ${currentLevel} - Q${currentStageIndex + 1} / ${stages.length}（タップで${rotStep}どかいてん）`
                 : `Level ${currentLevel} - Q${currentStageIndex + 1} / ${stages.length}`;
 
             // シルエット全体が上端からはみ出さないよう自動補正
             let minSilY = Infinity;
             let maxSilY = -Infinity;
             stage.pieces.forEach((piece) => {
-                const targetRot = piece.targetRotation || 0;
-                const bounds = getRotatedBounds(piece.path, targetRot);
-                const topY = piece.targetY + bounds.minY;
-                const bottomY = piece.targetY + bounds.maxY;
-                if (topY < minSilY) minSilY = topY;
-                if (bottomY > maxSilY) maxSilY = bottomY;
+                const b = getRotatedBounds(piece.path, piece.targetRotation);
+                const top = piece.targetY + b.minY;
+                const bottom = piece.targetY + b.maxY;
+                if (top < minSilY) minSilY = top;
+                if (bottom > maxSilY) maxSilY = bottom;
             });
 
-            let silhouetteOffsetY = 0;
-            const SAFE_TOP_MARGIN = 16;
-            if (minSilY < SAFE_TOP_MARGIN) {
-                const desiredShift = SAFE_TOP_MARGIN - minSilY;
-                const maxSafeShift = Math.max(0, 405 - maxSilY);
-                silhouetteOffsetY = Math.min(desiredShift, maxSafeShift);
+            let offsetY = 0;
+            const MIN_SAFE_TOP = 16;
+            if (minSilY < MIN_SAFE_TOP) {
+                offsetY = MIN_SAFE_TOP - minSilY;
+            }
+            const maxAllowedBottom = stage.pieces.length >= 5 ? 390 : 420;
+            if (maxSilY + offsetY > maxAllowedBottom) {
+                const shiftUp = (maxSilY + offsetY) - maxAllowedBottom;
+                const maxPossibleShiftUp = Math.max(0, (minSilY + offsetY) - MIN_SAFE_TOP);
+                offsetY -= Math.min(shiftUp, maxPossibleShiftUp);
             }
 
-            // 1. シルエット（正解枠）の描画
+            // 1. シルエットと正解ターゲットを登録
+            const silhouetteClass = stage.showLines ? 'silhouette' : 'silhouette-merged';
             stage.pieces.forEach((piece) => {
-                const targetRot = piece.targetRotation || 0;
-                const adjustedTargetY = piece.targetY + silhouetteOffsetY;
+                const adjTargetX = piece.targetX;
+                const adjTargetY = piece.targetY + offsetY;
                 const { cx, cy } = getShapeCenterAndSym(piece.path);
 
-                const silPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                silPath.setAttribute('d', piece.path);
-                silPath.setAttribute('class', stage.showLines ? 'silhouette' : 'silhouette-merged');
-                silPath.setAttribute(
+                const silEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                silEl.setAttribute('d', piece.path);
+                silEl.setAttribute('class', silhouetteClass);
+                silEl.setAttribute(
                     'transform',
-                    `translate(${piece.targetX}, ${adjustedTargetY}) rotate(${targetRot}, ${cx}, ${cy})`
+                    `translate(${adjTargetX}, ${adjTargetY}) rotate(${piece.targetRotation}, ${cx}, ${cy})`
                 );
-                silhouetteGroup.appendChild(silPath);
+                silhouetteGroup.appendChild(silEl);
 
                 stageTargets.push({
                     path: piece.path,
-                    targetX: piece.targetX,
-                    targetY: adjustedTargetY,
-                    targetRotation: targetRot,
+                    targetX: adjTargetX,
+                    targetY: adjTargetY,
+                    targetRotation: piece.targetRotation,
                     isOccupied: false
                 });
             });
 
-            // 2. 操作用ピースをランダム順に画面下部（5個以上は2段）へ配置（初期角度は常に0度）
+            // 2. 操作用ピースをランダム順に画面下部（5個以上は2段・幅バランス配分）へ配置
             const shuffledPieces = shuffleArray(stage.pieces);
             const total = shuffledPieces.length;
             const useTwoRows = total >= 5;
-            const topRowCount = useTwoRows ? Math.ceil(total / 2) : total;
-            const bottomRowCount = useTwoRows ? total - topRowCount : 0;
 
-            shuffledPieces.forEach((piece, index) => {
-                let rowY = 495;
-                let cols = total;
-                let colIdx = index;
-
-                if (useTwoRows) {
-                    if (index < topRowCount) {
-                        rowY = 450;
-                        cols = topRowCount;
-                        colIdx = index;
-                    } else {
-                        rowY = 545;
-                        cols = bottomRowCount;
-                        colIdx = index - topRowCount;
-                    }
-                }
-
-                const slotWidth = 760 / cols;
-                const centerX = 20 + slotWidth * (colIdx + 0.5);
+            const pieceItems = shuffledPieces.map((piece) => {
                 const bounds = getRotatedBounds(piece.path, 0);
-                const shapeWidth = bounds.maxX - bounds.minX;
-                const shapeHeight = bounds.maxY - bounds.minY;
+                return {
+                    piece,
+                    bounds,
+                    width: bounds.maxX - bounds.minX,
+                    height: bounds.maxY - bounds.minY
+                };
+            });
 
-                const rawX = centerX - (bounds.minX + shapeWidth / 2);
-                const rawY = rowY - (bounds.minY + shapeHeight / 2);
-                const initialPos = clampPosition(rawX, rawY, piece.path, 0, true);
+            const rows = [];
+            if (!useTwoRows) {
+                rows.push({ y: 495, items: pieceItems });
+            } else {
+                const wideItems = pieceItems.filter((item) => item.width > 100);
+                const narrowItems = pieceItems.filter((item) => item.width <= 100);
+                const topRow = [];
+                const bottomRow = [];
+                const topLimit = Math.ceil(total / 2);
 
-                const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                el.setAttribute('d', piece.path);
-                el.setAttribute('fill', piece.color);
-                el.setAttribute('class', 'draggable');
-                piecesGroup.appendChild(el);
-
-                const pieceState = {
-                    el,
-                    path: piece.path,
-                    x: initialPos.x,
-                    y: initialPos.y,
-                    rotation: 0,
-                    visualRotation: 0,
-                    targetVisualRotation: 0,
-                    snapped: false,
-                    animFrameId: null
+                const distribute = (list) => {
+                    list.forEach((item) => {
+                        const topWidth = topRow.reduce((sum, it) => sum + it.width, 0);
+                        const bottomWidth = bottomRow.reduce((sum, it) => sum + it.width, 0);
+                        if (topRow.length < topLimit && (topWidth <= bottomWidth || bottomRow.length >= total - topLimit)) {
+                            topRow.push(item);
+                        } else {
+                            bottomRow.push(item);
+                        }
+                    });
                 };
 
-                updatePieceTransform(pieceState);
-                attachPieceEvents(pieceState);
-                activePieces.push(pieceState);
+                distribute(wideItems);
+                distribute(narrowItems);
+
+                rows.push({ y: 448, items: shuffleArray(topRow) });
+                rows.push({ y: 544, items: shuffleArray(bottomRow) });
+            }
+
+            const TRAY_LEFT = 12;
+            const TRAY_RIGHT = 788;
+            const TRAY_WIDTH = TRAY_RIGHT - TRAY_LEFT;
+
+            rows.forEach((row) => {
+                const count = row.items.length;
+                if (count === 0) return;
+
+                const totalWidth = row.items.reduce((sum, it) => sum + it.width, 0);
+                const gap = (TRAY_WIDTH - totalWidth) / (count + 1);
+                let cursorX = TRAY_LEFT + gap;
+
+                row.items.forEach((item, colIdx) => {
+                    let centerX;
+                    if (gap >= 4) {
+                        centerX = cursorX + item.width / 2;
+                        cursorX += item.width + gap;
+                    } else {
+                        const slotWidth = TRAY_WIDTH / count;
+                        centerX = TRAY_LEFT + slotWidth * (colIdx + 0.5);
+                    }
+
+                    const rawX = centerX - (item.bounds.minX + item.width / 2);
+                    const rawY = row.y - (item.bounds.minY + item.height / 2);
+                    const initialPos = clampPosition(rawX, rawY, item.piece.path, 0, true);
+
+                    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    el.setAttribute('d', item.piece.path);
+                    el.setAttribute('fill', item.piece.color);
+                    el.setAttribute('class', 'draggable');
+                    piecesGroup.appendChild(el);
+
+                    const pieceState = {
+                        el,
+                        path: item.piece.path,
+                        x: initialPos.x,
+                        y: initialPos.y,
+                        rotation: 0,
+                        visualRotation: 0,
+                        targetVisualRotation: 0,
+                        snapped: false,
+                        animFrameId: null
+                    };
+
+                    updatePieceTransform(pieceState);
+                    attachPieceEvents(pieceState);
+                    activePieces.push(pieceState);
+                });
             });
         }
 
@@ -1448,7 +1704,6 @@
                 if (pieceState.snapped || activeDrag) return;
                 evt.preventDefault();
 
-                // 回転アニメーション途中なら完了状態へ確定してから操作開始
                 if (pieceState.animFrameId !== null) {
                     cancelAnimationFrame(pieceState.animFrameId);
                     pieceState.animFrameId = null;
@@ -1464,7 +1719,6 @@
                     updatePieceTransform(pieceState);
                 }
 
-                // 操作中のピースを最前面へ移動
                 piecesGroup.appendChild(el);
 
                 activeDrag = {
@@ -1477,7 +1731,7 @@
             });
         }
 
-        // 画面全体（window）でドラッグ移動を追従（iPad Safariで指が速く動いても途切れない）
+        // 画面全体（window）でドラッグ移動を追従
         window.addEventListener('pointermove', (evt) => {
             if (!activeDrag || evt.pointerId !== activeDrag.pointerId) return;
             const { pieceState, startSvgPt, startPiecePos } = activeDrag;
@@ -1493,7 +1747,6 @@
             const dist = Math.hypot(dx, dy);
             if (dist > activeDrag.maxMoveDist) activeDrag.maxMoveDist = dist;
 
-            // 実際の表示画面枠（ヘッダー下〜画面端）の範囲内に制限して移動
             const clamped = clampPosition(
                 startPiecePos.x + dx,
                 startPiecePos.y + dy,
@@ -1513,10 +1766,9 @@
             activeDrag = null;
 
             if (isCancelled || pieceState.snapped) return;
-
-            // 移動距離が小さく回転有効レベルの場合は「タップによる90度回転」を実行
-            if (isRotationEnabled(currentLevel) && maxMoveDist < TAP_MOVE_LIMIT) {
-                rotatePiece90(pieceState);
+            const rotStep = getRotationStep(currentLevel);
+            if (rotStep > 0 && maxMoveDist < TAP_MOVE_LIMIT) {
+                rotatePiece(pieceState, rotStep);
                 return;
             }
 
@@ -1578,7 +1830,7 @@
         }
 
         // 各レベルボタンのイベント登録
-        for (let lv = 1; lv <= 5; lv++) {
+        for (let lv = 1; lv <= 6; lv++) {
             const btn = document.getElementById(`btn-level-${lv}`);
             if (btn) {
                 btn.addEventListener('click', () => startLevel(lv));
